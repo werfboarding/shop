@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WĒRF shop</title>
+<meta name="claude:search" content="Shop page for WĒRF tees and rashguards on grey drafting paper with a dot grid and a crosshair cursor. It opens with a wall of security-camera feeds of the crew that change by themselves, taped down among photo prints, that zaps through photos of the kite crew, then a big Riderswear title, then one piece at a time with CAD-style selection grips on hover, a quiet info strip and a dark ride-with-us band. Opening a piece shows an old Linux desktop window with photo, colours, sizes, fit, print and a buy button.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* idea: the shop is silent (pale grey, tiny type, floating shirts); the noise lives in one band and in the product view */
+:root{color-scheme:light;--f-disp:'Archivo','Hanken Grotesk',Helvetica,sans-serif;--f-text:'Hanken Grotesk',Helvetica,Arial,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,monospace;--mint:#e2f3d0;--lg:#a8d08a;--mg:#5f9a5a;--dg:#2d5a43;--pk:#f08cbc;--face:#d4ebc2;--hi:#f4fbec;--ink2:#0e1f1c;--bg:#e2f3d0;--ink:#111;--dim:#62625c;--red:#ff1f8e;--blue:#5b2bff;--yel:#e6ff2a;--pink:#35d08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--f-text);overflow-x:clip;cursor:crosshair;
+  background:#ecebe8 radial-gradient(#b4b2ab 1px,transparent 1.3px) 0 0/16px 16px;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#dcdad4 1px,transparent 1px) 0 0/160px 160px,linear-gradient(90deg,#dcdad4 1px,transparent 1px) 0 0/160px 160px}
+a,button,[role=button],summary{cursor:pointer}
+.xh,.xv{position:fixed;z-index:6;pointer-events:none;background:rgba(17,17,17,.18)}.xh{left:0;right:0;top:0;height:1px}.xv{top:0;bottom:0;left:0;width:1px}
+.xr{position:fixed;left:12px;bottom:12px;z-index:6;pointer-events:none;font:12px var(--f-mono);color:#3a3a36;background:rgba(236,235,232,.9);border:1px solid #c9c7c0;padding:4px 8px}
+a{color:inherit}button{font:inherit;color:inherit}
+.big,.px{font-family:var(--f-mono);text-transform:uppercase;line-height:1.05;letter-spacing:0}
+.px{font-size:9px;-webkit-font-smoothing:none}
+::selection{background:#f08cbc;color:#111}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+.roll :focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:6px clamp(16px,4vw,40px);background:rgba(240,239,236,.5);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.65);box-shadow:0 1px 0 rgba(0,0,0,.05)}
+header b{font:800 clamp(18px,2.4vw,24px)/1 var(--f-disp);font-stretch:125%;letter-spacing:-.01em}
+header nav{display:flex;gap:22px;color:var(--dim);font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+header nav a{text-decoration:none;padding:12px 0}header nav a:hover{color:var(--ink)}
+header{transition:background .35s,color .35s,border-color .35s}header.dark{background:rgba(27,26,24,.42);color:#f3efe6;border-bottom-color:rgba(255,255,255,.1)}header.dark nav{color:#cfcac0}header.dark nav a:hover{color:#fff}
+</style>
+<header><b>WĒRFSHØP</b><nav><a href="#info" onclick="document.getElementById('info').open=true">Info</a><a href="https://www.instagram.com/kitewerf/">Instagram</a></nav></header>
+
+<style>
+.note{color:var(--dim);text-align:center;margin:-40px 0 40px;font:12px var(--f-mono)}
+</style>
+<main>
+<style>
+/* opening: a wall of security-camera feeds; each cam cuts to a new crew photo on its own clock. Tap a feed to see it big */
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;background:#070807;color:#e9efe9;overflow:hidden}
+.cams{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:3px;padding-top:calc(var(--hh,52px) + 3px)}
+@media(max-width:700px){.cams{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}.cam:nth-child(n+9){display:none}}
+.cam{position:relative;overflow:hidden;background:#111;border:0;padding:0;cursor:zoom-in;color:inherit}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.92) contrast(1.28) brightness(.82);transform:scale(1.02)}
+.cam::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(70,140,95,.16);mix-blend-mode:color;pointer-events:none}
+.cam::after{content:"";position:absolute;inset:-50%;z-index:2;pointer-events:none;opacity:.1;background-image:var(--noise);animation:nz .5s steps(4) infinite}
+@keyframes nz{0%{transform:translate(0,0)}25%{transform:translate(-8%,5%)}50%{transform:translate(6%,-7%)}75%{transform:translate(-4%,-3%)}}
+.cam .sl{position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+.cam .lb{position:absolute;z-index:4;font:500 11px/1 var(--f-mono);letter-spacing:.08em;color:rgba(233,239,233,.88);text-shadow:0 1px 2px #000}
+.cam .tl{top:10px;left:10px}.cam .tr{top:10px;right:10px;display:flex;align-items:center;gap:5px}.cam .bl{bottom:10px;left:10px}
+.cam .tr i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:rec 1.2s steps(1) infinite}
+@keyframes rec{50%{opacity:.15}}
+.cam.cut::after{opacity:.75}.cam.cut img{transform:scale(1.05) translateX(-2%);filter:grayscale(1) contrast(2) brightness(1.3)}
+.cam:hover img,.cam:focus-visible img{filter:grayscale(.3) contrast(1.1) brightness(.95)}
+.cam:focus-visible{outline:2px solid #e9efe9;outline-offset:-2px}
+.hc{position:absolute;inset:0;z-index:6;pointer-events:none;color:#fff;display:grid;place-items:center;padding-top:var(--hh,52px)}
+.hc h1{margin:0;text-align:center;font:900 clamp(40px,min(15vh,11.5vw),160px)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase;filter:drop-shadow(0 0 8px rgba(240,140,188,.35)) drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+.hc .sw2{display:block;min-height:1.8em}
+.hc .sw2.w .l{background:repeating-linear-gradient(0deg,#fff 0 2.5px,#e4e4e4 2.5px 3.5px);-webkit-background-clip:text;background-clip:text}
+.hc .l.lg{font-size:.8em;line-height:1.1}
+.hc .sw2.g{animation:gl .09s steps(2) infinite;filter:drop-shadow(-5px 0 rgba(0,229,255,.75)) drop-shadow(5px 0 rgba(255,45,138,.8))}
+@keyframes gl{0%{transform:translate(-3px,1px) skewX(-6deg);clip-path:inset(0 0 38% 0)}50%{transform:translate(4px,-2px) skewX(5deg);clip-path:inset(30% 0 0 0)}100%{transform:none;clip-path:inset(0)}}
+.hc .l{display:block;color:transparent;-webkit-text-fill-color:transparent;background:repeating-linear-gradient(0deg,#f7a8cf 0 2.5px,#e88bbb 2.5px 3.5px);-webkit-background-clip:text;background-clip:text}
+.hc small{display:none}
+/* the big view */
+.lbx{position:fixed;inset:0;z-index:12;display:none;place-items:center;background:rgba(5,6,5,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:clamp(56px,7vh,80px) clamp(12px,4vw,60px)}
+.lbx.on{display:grid;animation:lbin .25s ease-out}
+@keyframes lbin{from{opacity:0}}
+.lbf{position:relative;overflow:hidden;line-height:0;box-shadow:0 30px 80px -20px #000;max-width:100%}
+.lbf img{display:block;max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;filter:grayscale(.92) contrast(1.28) brightness(.82)}
+.lbf::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(70,140,95,.16);mix-blend-mode:color;pointer-events:none}
+.lbf::after{content:"";position:absolute;inset:-50%;z-index:2;pointer-events:none;opacity:.1;background-image:var(--noise);animation:nz .5s steps(4) infinite}
+.lbf .sl{position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+.lbf .lb{position:absolute;z-index:4;font:500 12px/1 var(--f-mono);letter-spacing:.08em;color:rgba(233,239,233,.9);text-shadow:0 1px 2px #000}
+.lbf .tl{top:14px;left:14px}.lbf .tr{top:14px;right:14px}.lbf .bl{bottom:14px;left:14px}
+.lbf .tr i{display:block;width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:rec 1.2s steps(1) infinite}
+.lbf.cut::after{opacity:.75}.lbf.cut img{filter:grayscale(1) contrast(2) brightness(1.3)}
+.lbx .lt{position:absolute;top:18px;left:clamp(12px,4vw,60px);font:12px var(--f-mono);letter-spacing:.1em;color:#cfd6cf}
+.lbx button{position:absolute;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.lbx button:hover{background:rgba(255,255,255,.18)}
+.lbx .x{top:12px;right:clamp(12px,4vw,60px)}.lbx .pr{left:clamp(8px,2vw,24px);top:50%}.lbx .nx{right:clamp(8px,2vw,24px);top:50%}
+</style>
+<section class="hero" id="hero" aria-label="WĒRF crew cameras">
+  <div class="cams" id="cams"></div>
+  <div class="hc"><h1 aria-label="It's all about kiteboarding"><span aria-hidden="true"><span class="l">It’s</span><span class="l">all</span><span class="l">abøut</span><span class="sw2" id="hsw"><span class="l">kite</span><span class="l">bøarding</span></span></span></h1></div>
+</section>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Photo">
+  <span class="lt" id="lbt"></span>
+  <div class="lbf"><img id="lbi" alt=""><span class="sl"></span><span class="lb tr"><i></i></span></div>
+  <button class="x" id="lbc" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button class="pr" id="lbp" aria-label="Previous photo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button class="nx" id="lbn" aria-label="Next photo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div>
+
+
+
+
+
+<style>
+.rw{text-align:center;padding:clamp(80px,11vw,130px) 16px clamp(6px,2vw,20px)}
+.rw h2{margin:0;font:900 clamp(44px,11vw,132px)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase;color:var(--ink)}
+.rw p{margin:14px 0 0;font:13px/1.5 var(--f-mono);color:var(--dim)}
+</style>
+<section class="rw" id="shop" aria-labelledby="rwt"><h2 id="rwt">Riderswear</h2><p>Tees and rashguards for the WĒRF crew</p></section>
+
+
+<style>
+/* one shirt at a time, stacked, lots of air */
+.one{display:grid;place-items:center;padding:clamp(20px,4vh,44px) 16px}
+.one button{background:none;border:0;padding:0;cursor:pointer;text-align:center;width:min(500px,80vw);opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.one.in button{opacity:1;transform:none}
+.one .ph{position:relative}
+.one .ph{display:inline-block}
+.one .ph::before{content:"";position:absolute;inset:-14px;border:1px dashed #2b6cff;opacity:0;transition:opacity .25s;pointer-events:none;
+  background:linear-gradient(#2b6cff,#2b6cff) 0 0/9px 9px no-repeat,linear-gradient(#2b6cff,#2b6cff) 100% 0/9px 9px no-repeat,linear-gradient(#2b6cff,#2b6cff) 0 100%/9px 9px no-repeat,linear-gradient(#2b6cff,#2b6cff) 100% 100%/9px 9px no-repeat,linear-gradient(#2b6cff,#2b6cff) 50% 0/9px 9px no-repeat,linear-gradient(#2b6cff,#2b6cff) 50% 100%/9px 9px no-repeat}
+.one .ph::after{content:attr(data-f);position:absolute;left:-14px;top:-36px;font:12px var(--f-mono);color:#2b6cff;opacity:0;transition:opacity .25s;white-space:nowrap}
+.one button:hover .ph::before,.one button:hover .ph::after,.one button:focus-visible .ph::before,.one button:focus-visible .ph::after{opacity:1}
+.one img{height:min(400px,62vw);width:auto;max-width:100%;display:block;margin:0 auto;object-fit:contain;transition:opacity .45s}
+.one img+img{position:absolute;inset:0;opacity:0}
+.one button:hover img+img,.one button:focus-visible img+img{opacity:1}
+.one span{display:block;margin-top:16px;font:12px/1.7 var(--f-mono);color:var(--dim)}
+.one span .ld{display:block;max-width:40ch;margin:0 auto 4px;font:14px/1.45 var(--f-text);font-style:normal;color:#45453f}
+.one span b{display:block;color:var(--ink);font:800 17px/1.2 var(--f-disp);font-stretch:112%;letter-spacing:-.01em;margin-bottom:2px}
+.one button:focus-visible{outline:none}.one button:focus-visible span b{text-decoration:underline}
+</style>
+<div id="l1"></div>
+
+
+
+<p class="note" style="margin:40px 0 60px">Prices and checkout coming soon.</p>
+</main>
+
+<style>
+/* closing: one quiet glass panel: three promises, links, small print */
+.gf{padding:24px clamp(10px,3vw,32px) 28px}
+.gbar{max-width:1100px;margin:0 auto;padding:16px 20px;display:grid;gap:12px;border-radius:16px;font:13px/1.45 var(--f-text);color:#3a3a36;
+  background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 30px -16px rgba(0,0,0,.25)}
+.prom{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:0;list-style:none}
+.prom li{display:flex;align-items:center;gap:8px}
+.prom svg{width:16px;height:16px;flex:none}
+.prom b{font-weight:700;color:var(--ink)}
+.gl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;border-top:1px solid rgba(0,0,0,.08);padding-top:12px}
+.gl summary,.gl a.lk{list-style:none;cursor:pointer;font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:#3a3a36;text-decoration:none;padding:6px 0;display:inline-block}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary:hover,.gl a.lk:hover,.gl details[open] summary{color:var(--ink)}
+.gl details[open] summary::after{content:" −"}.gl summary::after{content:" +"}
+.gl .in{max-width:46ch;padding:2px 0 8px;font:13px/1.5 var(--f-text)}
+.gl .in a{color:var(--ink)}
+.gl small{margin-left:auto;font:11px var(--f-mono);color:#6a6a64}
+</style>
+<footer class="gf">
+<div class="gbar">
+  <ul class="prom" aria-label="Why WĒRF">
+    <li><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M4 1h8v3h2v7h-2v4H4v-4H2V4h2zM5 2v2h6V2zM4 8v6h8V8zm1 1h6v1H5zm0 2h6v1H5zm8-5h1v1h-1z"/></svg><span><b>Made to order</b>, shipped to your door</span></li>
+    <li><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M3 2h3v3H3zM10 2h3v3h-3zM6.5 3h3v3h-3zM2 6h5v5H6v4H3v-4H2zM9 6h5v5h-1v4h-3v-4H9zM6 7h4v4H9v4H7v-4H6z"/></svg><span><b>Made for the crew</b>, riders and friends</span></li>
+    <li><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M9 2h3v1h1v1h1v2h-2V5h-1V4H9v1H8v2h1v1h1v1h2v1h2v1h1v2H1v-2h1v-1h1V9h1V8h1V6h1V4h1V3h2z"/></svg><span><b>Ride together</b> at the next TRYBE session</span></li>
+  </ul>
+  <div class="gl">
+    <details id="info"><summary>Info</summary><div class="in">Every piece is printed when you order it, then shipped straight to you. Unisex fit: pick your size on the product page before you pay. Questions? DM <a href="https://www.instagram.com/kitewerf/">@kitewerf</a>.</div></details>
+    <details><summary>About</summary><div class="in">WĒRF is a kitesurf crew from Amsterdam. We ride, train and travel together, from the Dutch coast all the way to Tarifa.</div></details>
+    <a class="lk" href="https://www.instagram.com/kitewerf/">Instagram ↗</a>
+    <a class="lk" href="https://cup.werfboarding.com">WĒRF CUP ↗</a>
+    <small>© 2026 WĒRF · Amsterdam</small>
+  </div>
+</div>
+</footer>
+
+
+
+<style>
+/* product view: an old Linux desktop window on the mint dithered desktop; photo stays big and untouched */
+.pv{position:fixed;inset:0;z-index:10;display:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;color:#1a1a18;font:13px/1.35 'Hanken Grotesk',Helvetica,sans-serif;
+  --lg:#cfe8bd;--mg:#6fa86a;--dg:#2d5a43;--acc:#2d7a4f;--ink:#1a1a18;--pk:#f08cbc;--face:#e3e2de;--hi:#fbfbf9;--sh:#8b8a84;
+  background:#ecebe8 radial-gradient(#c4c2bb 1px,transparent 1.2px) 0 0/8px 8px;padding:clamp(12px,3vw,36px) clamp(8px,3vw,36px) 64px}
+.pv.on{display:block;animation:pop .32s steps(1) both}
+@keyframes pop{0%{clip-path:inset(0 0 100% 0)}25%{clip-path:inset(0 0 75% 0)}50%{clip-path:inset(0 0 50% 0)}75%{clip-path:inset(0 0 25% 0)}}
+.out{border:2px solid;border-color:var(--hi) var(--sh) var(--sh) var(--hi)}
+.inn{border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+.kw{max-width:1040px;margin:0 auto;background:var(--face);box-shadow:1px 1px 0 var(--ink),10px 10px 0 rgba(0,0,0,.12)}
+.ktb{display:flex;align-items:center;gap:6px;height:26px;padding:0 3px 0 6px;background:linear-gradient(90deg,var(--dg),var(--mg) 70%,var(--lg));color:#fff;font-weight:500}
+.ktb .ic{width:14px;height:14px;background:var(--pk);border:1px solid var(--ink);flex:none}
+.ktb .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ktb i,.ktb button{display:inline-grid;place-items:center;width:20px;height:18px;padding:0;background:var(--face);color:var(--ink);font:12px/1 'Hanken Grotesk',sans-serif;font-style:normal;cursor:default}
+.ktb button{cursor:pointer;width:44px}
+.kmb{display:flex;gap:18px;padding:4px 10px;border-bottom:1px solid var(--sh)}
+.kmb span u{text-decoration:underline}
+.kbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;padding:10px}
+@media(max-width:760px){.kbody{grid-template-columns:1fr}}
+.shot{position:relative;background:#fff;display:grid;place-items:center;padding:40px 16px 60px;min-height:min(70vh,560px)}
+.shot img{display:block;width:auto;height:auto;max-width:100%;max-height:min(72vh,720px);object-fit:contain}
+.tag{position:absolute;top:8px;left:8px;background:var(--acc);color:#fff;padding:4px 8px;font:11px var(--f-mono);text-transform:uppercase;border:1px solid var(--ink)}
+.bv{background:var(--face);color:var(--ink);font:13px 'Hanken Grotesk',Helvetica,sans-serif;cursor:pointer;border:2px solid;border-color:var(--hi) var(--sh) var(--sh) var(--hi);min-height:34px;padding:0 12px}
+.bv:active,.bv[aria-pressed=true]{border-color:var(--sh) var(--hi) var(--hi) var(--sh);background:var(--acc);color:#fff}
+.flip{position:absolute;right:8px;bottom:8px}
+.shot.sw{padding:0;min-height:0}
+.shot.sw #pimg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.shot.sw .flip{display:none}
+.swt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
+.swt::-webkit-scrollbar{display:none}
+.swt.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+.swt figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;height:min(72vh,640px,max(340px,100vw));padding:40px 16px 48px;box-sizing:border-box}
+.swt img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.swd{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:6px}
+.swd button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.swd button::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9c8c2;transition:background .25s,width .25s}
+.swd button[aria-pressed=true]::before{background:var(--acc);width:20px;border-radius:4px}
+.wfhint{position:absolute;right:10px;top:12px;pointer-events:none;transition:opacity .3s;font:11px var(--f-mono);color:#6a6a64}
+.pane{background:var(--hi);padding:16px 16px 14px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.pane h2{margin:0;font:800 clamp(26px,4vw,40px)/1.02 var(--f-disp);font-stretch:118%;letter-spacing:-.02em;color:var(--ink)}
+.pane .desc{margin:-4px 0 0;font:15px/1.5 var(--f-text);color:#3d3d39;max-width:44ch}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font:13px/1.4 var(--f-mono)}
+.kv dt{font-weight:700}.kv dd{margin:0}
+fieldset{margin:0;padding:10px 10px 12px;border:2px groove var(--hi);border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+legend{padding:0 4px;font-weight:700}
+.cols{display:flex;gap:10px}
+.cols button{width:40px;height:40px;background:var(--s);cursor:pointer;border:2px solid;border-color:var(--hi) var(--sh) var(--sh) var(--hi);padding:0}
+.cols button[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:3px}
+.colset:has(.cols:empty){display:none}
+.sz{display:flex;flex-wrap:wrap;gap:6px}
+.sz button{min-width:48px;min-height:44px}
+.buy{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--acc);color:#fff;font:12px var(--f-mono);text-transform:uppercase;text-decoration:none;border:2px solid;border-color:#7fbf98 #163d27 #163d27 #7fbf98}
+.buy[aria-disabled=true]{background:var(--face);color:#5e5d58;pointer-events:none;border-color:var(--hi) var(--sh) var(--sh) var(--hi)}
+.ksb{display:flex;justify-content:space-between;gap:8px;padding:3px 10px 5px;color:#4a4a45}
+.ksb span{padding:1px 6px}
+.ktask{position:fixed;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;gap:4px;padding:3px 4px;background:var(--face);border-top:2px solid var(--hi);box-shadow:0 -1px 0 var(--sh)}
+.ktask .st{font:900 15px 'Hanken Grotesk',sans-serif;background:var(--acc);color:#fff;padding:0 12px;height:30px}
+.ktask .cur{height:30px;display:flex;align-items:center;padding:0 10px;background:var(--hi);max-width:50vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ktask .clk{margin-left:auto;height:30px;display:flex;align-items:center;padding:0 10px}
+.pv button:focus-visible,.pv a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.more{max-width:1040px;margin:28px auto 0}
+.more h3{margin:0 0 10px;font:800 22px/1 var(--f-disp);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
+.mrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mrow button{display:grid;gap:6px;justify-items:center;padding:12px 8px 10px;background:var(--hi);cursor:pointer;font:13px var(--f-text);color:var(--ink);border:2px solid;border-color:var(--hi) var(--sh) var(--sh) var(--hi)}
+.mrow button:hover{border-color:var(--acc)}
+.mrow img{width:100%;height:130px;object-fit:contain}
+.mrow b{font:700 13px var(--f-disp)}
+</style>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pn">
+  <div class="kw out">
+    <div class="ktb"><span class="ic"></span><span class="tt" id="ptt"></span><i class="out" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 7h6" stroke="currentColor" stroke-width="1.6"/></svg></i><i class="out" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" stroke="currentColor" stroke-width="1.4"/></svg></i><button class="out" id="px" aria-label="Close"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+    <div class="kmb" aria-hidden="true"><span><u>F</u>ile</span><span><u>C</u>olours</span><span><u>S</u>ize</span><span><u>H</u>elp</span></div>
+    <div class="kbody">
+      <div class="shot inn"><span class="tag" id="ptag"></span><img id="pimg" src="img/rodeo-pink-b.webp" alt="" width="900" height="900"><button class="bv flip" id="pflip">Show front</button></div>
+      <div class="pane inn">
+        <h2 id="pn"></h2>
+        <p class="desc" id="pd"></p>
+        <dl class="kv"><dt>Colour</dt><dd id="pc"></dd><dt>Price</dt><dd id="pp"></dd><dt>Fit</dt><dd id="pfit"></dd><dt>Print</dt><dd id="ppr"></dd></dl>
+        <fieldset class="colset"><legend>Colours</legend><div class="cols" id="pcol" role="group" aria-label="Colour"></div></fieldset>
+        <fieldset><legend>Size</legend><div class="sz" id="psz" role="group" aria-label="Size"></div></fieldset>
+        <a class="buy" id="pb" aria-disabled="true">Pick a size</a>
+      </div>
+    </div>
+    <div class="ksb"><span class="inn" id="pst">Ready</span><span class="inn">Secure checkout with Stripe</span></div>
+  </div>
+  <section class="more" aria-labelledby="mh"><h3 id="mh">More Riderswear</h3><div class="mrow" id="pmore"></div></section>
+  <div class="ktask out" aria-hidden="true"><span class="st out">W</span><span class="cur inn" id="ptk"></span><span class="clk inn" id="pclk"></span></div>
+</div>
+
+
+<script>
+{
+// fill in name, price, colour, print text and the Stripe payment link of each shirt
+const SHIRTS=[
+ {id:'rodeo-pink',d:'rodeo',sw:'#f6b6cf',name:'Rodeo Tee',col:'Rose pink',price:null,img:'rodeo-pink',tag:'Training legend',fit:'Boxy, cropped',print:'DTG front and back',desc:"Our training-legend tee. Heavy washed cotton, boxy and cropped, with the Rodeo rider big on the back.",link:''},
+ {id:'wijkifornia',d:'wijk',sw:'#4a4246',name:'Wijkifornia Tee',col:'Dark grey',price:null,img:'wijk',tag:'Greetings from',fit:'Boxy, cropped',print:'DTG front and back',desc:"A postcard from Wijk aan Zee, our California on the North Sea. Washed dark grey, boxy, greetings print on the back.",link:''},
+ {id:'trybe-navy',d:'trybe',sw:'#24375a',name:'Trybe Tee',col:'Navy blue',price:null,img:'trybe-navy',tag:'Crew',fit:'Regular',print:'DTG front and back',desc:"The crew tee. Small mark on the chest, the Trybe graphic on the back, regular fit for every day at the spot.",link:''},
+ {id:'rodeo-sand',d:'rodeo',sw:'#e6dcc6',name:'Rodeo Tee',col:'Light apricot',price:null,img:'rodeo-sand',tag:'Training legend',fit:'Boxy, cropped',print:'DTG front and back',desc:"Our training-legend tee. Heavy washed cotton, boxy and cropped, with the Rodeo rider big on the back.",link:''},
+ {id:'werf-box',d:'box',sw:'#1c1c1c',name:'Box Logo Tee',col:'Retro black',price:null,img:'box',tag:'Core',fit:'Boxy, cropped',print:'DTG front and back',desc:"The WĒRF logo in a pink box. Small on the chest, big across the back. Comes in black or white.",link:''},
+ {id:'box-white',d:'box',sw:'#f4f4f2',name:'Box Logo Tee',col:'White',price:null,img:'box-white',tag:'Core',fit:'Boxy, cropped',print:'DTG front and back',desc:"The WĒRF logo in a pink box. Small on the chest, big across the back. Comes in black or white.",link:''},
+ {id:'trybe-white',d:'trybe',sw:'#f6f6f3',name:'Trybe Tee',col:'White',price:null,img:'trybe-white',tag:'Crew',fit:'Regular',print:'DTG front and back',desc:"The crew tee. Small mark on the chest, the Trybe graphic on the back, regular fit for every day at the spot.",link:''},
+ {id:'rash-olive',d:'rash-olive',sw:'#7a8a62',name:'Rashguard 01',col:'Olive',price:null,img:'rash-olive',flip:['front','back'],tag:'Rashguard',fit:'Slim, long sleeve',print:'All-over sublimation',desc:"Long-sleeve stretch rashguard, slim so it sits flat under a harness or wetsuit. Sublimated print that won't crack or peel.",link:''},
+ {id:'rash-sky',d:'rash-sky',sw:'#a25650',name:'Rashguard 02',col:'Terracotta',price:null,img:'rash-sky',flip:['front','back'],tag:'Rashguard',fit:'Slim, long sleeve',print:'All-over sublimation',desc:"Long-sleeve stretch rashguard, slim so it sits flat under a harness or wetsuit. Sublimated print that won't crack or peel.",link:''},
+ {id:'rash-team',d:'rash-team',sw:'#8fb8c4',name:'Rashguard 03',col:'Ice blue',price:null,img:'rash-team',flip:['front','back'],tag:'Rashguard',fit:'Slim, long sleeve',print:'All-over sublimation',desc:"Long-sleeve stretch rashguard, slim so it sits flat under a harness or wetsuit. Sublimated print that won't crack or peel.",link:''},
+];
+const SIZES=['S','M','L','XL','XXL'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n==null?'Price soon':'€'+n;
+const src=(s,side)=>'img/'+s.img+'-'+side+'.webp';
+const vars=s=>SHIRTS.filter(q=>q.d===s.d);
+const item=s=>`<section class="one"><button data-id="${s.id}" aria-label="${esc(s.name)}"><div class="ph" data-f="SELECT  ${esc(s.img)}.png"><img src="cut/${s.img}-b.webp" alt="" loading="lazy"><img src="cut/${s.img}-f.webp" alt="" loading="lazy"></div><span><b>${esc(s.name)}</b><em class="ld">${esc(s.desc||'')}</em>${vars(s).length>1?vars(s).length+' colours':esc(s.col)} · ${esc(eur(s.price))}</span></button></section>`;
+document.getElementById('l1').innerHTML=SHIRTS.filter((s,i,a)=>a.findIndex(q=>q.d===s.d)===i).map(item).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});
+document.querySelectorAll('.one').forEach(x=>io.observe(x));
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.one button');if(b)open(b.dataset.id);});
+
+const pv=document.getElementById('pv');let cur=null,size=null,last=null,side='b';
+function showSide(){const i=document.getElementById('pimg');i.src=src(cur,side);const L=cur.flip||['back','front'];i.alt=cur.name+', '+cur.col+', '+(side==='b'?L[0]:L[1]);document.getElementById('pflip').textContent='Show '+(side==='b'?L[1]:L[0]);}
+document.getElementById('pflip').addEventListener('click',()=>{side=side==='b'?'f':'b';showSide();});
+function setBuy(){const b=document.getElementById('pb');
+  if(!size){b.textContent='Pick a size';document.getElementById('pst').textContent='Ready';b.setAttribute('aria-disabled','true');b.removeAttribute('href');return;}
+  if(!cur.link||cur.price==null){b.textContent='Coming soon';document.getElementById('pst').textContent='Size '+size+' selected · shop opens soon';b.setAttribute('aria-disabled','true');b.removeAttribute('href');return;}
+  b.textContent='Buy '+size+' · '+eur(cur.price);document.getElementById('pst').textContent='Size '+size+' selected';b.removeAttribute('aria-disabled');
+  b.href=cur.link+(cur.link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(cur.id+'-'+size);}
+function paint(){const s=cur;showSide();window.__wfShirt=s;dispatchEvent(new CustomEvent('wfshirt',{detail:s}));
+  const f=s.name.toLowerCase().replace(/ /g,'_')+'.png';document.getElementById('ptt').textContent=f+' — WĒRF Viewer';document.getElementById('ptk').textContent=f;document.getElementById('pc').textContent=s.col;
+  const d=new Date();document.getElementById('pclk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  document.getElementById('ptag').textContent=s.tag;
+  document.getElementById('pn').textContent=s.name;document.getElementById('pd').textContent=s.desc||'';document.getElementById('pp').textContent=eur(s.price);document.getElementById('pfit').textContent=s.fit;document.getElementById('ppr').textContent=s.print;
+  const v=vars(s);document.getElementById('pcol').innerHTML=v.length>1?v.map(q=>`<button data-id="${q.id}" style="--s:${q.sw}" aria-pressed="${q===s}" aria-label="${esc(q.col)}" title="${esc(q.col)}"></button>`).join(''):'';
+  document.getElementById('pmore').innerHTML=SHIRTS.filter((q,i,a)=>a.findIndex(x=>x.d===q.d)===i&&q.d!==s.d).map(q=>`<button data-id="${q.id}"><img src="cut/${q.img}-b.webp" alt="" loading="lazy"><b>${esc(q.name)}</b></button>`).join('');
+  if(location.hash!=='#'+s.id)history.replaceState(null,'','#'+s.id);}
+document.getElementById('pmore').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s)return;cur=s;size=null;side='b';paint();document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed','false'));setBuy();pv.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('pcol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s||s===cur)return;cur=s;paint();setBuy();});
+function open(id){const s=SHIRTS.find(q=>q.id===id);if(!s)return;cur=s;size=null;last=document.activeElement;side='b';paint();
+  document.getElementById('psz').innerHTML=SIZES.map(z=>`<button aria-pressed="false" data-z="${z}">${z}</button>`).join('');
+  setBuy();pv.classList.add('on');document.body.style.overflow='hidden';pv.scrollTop=0;document.getElementById('px').focus();}
+function close(){pv.classList.remove('on');document.body.style.overflow='';cur=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(last)last.focus();}
+document.getElementById('psz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.z;
+  document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed',x===b));setBuy();});
+document.getElementById('px').addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!document.getElementById('lbx').classList.contains('on'))close();});
+const route=()=>{const h=location.hash.slice(1);if(SHIRTS.some(s=>s.id===h))open(h);else if(cur)close();};
+addEventListener('hashchange',route);route();
+}
+// security-camera wall: every cam cuts to another photo on its own random clock, with a burst of static; tap a feed for the big view
+{
+// the strongest frames only; the rest stay in tv/ but are not shown
+const pool=['01','02','03','04','05','07','09','10','11','13','16','17','18','19','20','22','23','26','27','28','29','30','31','32','34','35','36','37','38','41','42','45','46','47','48','49','50','51','52','53'],N=pool.length;
+const cams=document.getElementById('cams'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// one shared tile of static, drawn once
+const nc=document.createElement('canvas');nc.width=nc.height=128;const nx=nc.getContext('2d'),nd=nx.createImageData(128,128);
+for(let i=0;i<nd.data.length;i+=4){const v=Math.random()*255|0;nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=255;}nx.putImageData(nd,0,0);
+document.documentElement.style.setProperty('--noise',`url(${nc.toDataURL()})`);
+const shuffled=[...pool].sort(()=>Math.random()-.5),showing=shuffled.slice(0,12);
+cams.innerHTML=showing.map((n,i)=>`<button class="cam" data-n="${n}" aria-label="Open camera ${i+1} photo"><img src="tv/${n}.webp" alt="" decoding="async"><span class="sl"></span><span class="lb tr"><i></i></span></button>`).join('');
+const tiles=[...cams.children];
+const pad=n=>String(n).padStart(2,'0');
+function clock(){const d=new Date(),t=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t);}
+
+function cut(t){if(document.hidden||lbx.classList.contains('on'))return;const vis=tiles.filter(x=>x.offsetParent).map(x=>x.dataset.n);const free=pool.filter(n=>!vis.includes(n));if(!free.length)return;
+  const n=free[Math.random()*free.length|0],im=t.querySelector('img'),pre=new Image();pre.onload=()=>{t.classList.add('cut');setTimeout(()=>{im.src=pre.src;t.dataset.n=n;},90);setTimeout(()=>t.classList.remove('cut'),220);};pre.src='tv/'+n+'.webp';}
+if(!still)tiles.forEach(t=>{const loop=()=>{cut(t);setTimeout(loop,2600+Math.random()*4200);};setTimeout(loop,800+Math.random()*4000);});
+// big view
+const lbx=document.getElementById('lbx'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt');let at=0,from=null;
+function show(i){at=(i+N)%N;const f=lbi.parentNode;f.classList.add('cut');setTimeout(()=>{lbi.src='tv/'+pool[at]+'.webp';},80);setTimeout(()=>f.classList.remove('cut'),220);lbt.textContent=(at+1)+' / '+N;}
+function openL(n,b){from=b;show(pool.indexOf(n));lbx.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbc').focus();}
+function closeL(){lbx.classList.remove('on');document.body.style.overflow='';if(from)from.focus();}
+cams.addEventListener('click',e=>{const b=e.target.closest('.cam');if(b)openL(b.dataset.n,b);});
+document.getElementById('lbc').addEventListener('click',closeL);
+document.getElementById('lbp').addEventListener('click',()=>show(at-1));document.getElementById('lbn').addEventListener('click',()=>show(at+1));
+lbx.addEventListener('click',e=>{if(e.target===lbx)closeL();});
+addEventListener('keydown',e=>{if(!lbx.classList.contains('on'))return;if(e.key==='Escape')closeL();else if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1);});
+let sx=0;lbx.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});lbx.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(at+(d<0?1:-1));});
+// glass header goes dark over the cameras
+const hd=document.querySelector('header'),S=document.getElementById('hero');const hs=()=>{hd.classList.toggle('dark',S.getBoundingClientRect().bottom>30);S.style.setProperty('--hh',hd.offsetHeight+'px');};
+addEventListener('scroll',hs,{passive:true});addEventListener('resize',hs);hs();
+}
+
+// product viewer: the two flat photos (print side first) sit side by side; swipe, drag or tap the dots to slide between them
+{
+const shot=document.querySelector('.pv .shot');shot.classList.add('sw');
+const tr=document.createElement('div');tr.className='swt';tr.id='pswt';shot.insertBefore(tr,document.getElementById('pflip'));
+const dots=document.createElement('div');dots.className='swd';shot.appendChild(dots);
+const hint=document.createElement('span');hint.className='wfhint';hint.textContent='Swipe for the other side';shot.appendChild(hint);
+function set(s){const L=s.flip||['back','front'];
+  tr.innerHTML=['b','f'].map((k,i)=>`<figure><img src="hq/${s.img}-${k}.webp" alt="${s.name}, ${s.col}, ${L[i]}" decoding="async" draggable="false"></figure>`).join('');
+  dots.innerHTML=L.map((l,i)=>`<button aria-label="Show ${l}" aria-pressed="${i===0}"></button>`).join('');tr.scrollLeft=0;}
+const go=i=>tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b));});
+tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[...dots.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));hint.style.opacity=i?0:1;},{passive:true});
+// mouse drag (touch and trackpads already swipe natively)
+let d=null;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,l:tr.scrollLeft};tr.classList.add('drag');tr.setPointerCapture(e.pointerId);});
+tr.addEventListener('pointermove',e=>{if(d)tr.scrollLeft=d.l-(e.clientX-d.x);});
+const end=e=>{if(!d)return;const dx=e.clientX-d.x,i=Math.round(d.l/tr.clientWidth);d=null;tr.classList.remove('drag');go(Math.max(0,Math.min(1,Math.abs(dx)>40?i+(dx<0?1:-1):i)));};
+tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',end);
+tr.tabIndex=0;tr.setAttribute('aria-label','Product photos, use the arrow keys for the other side');
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1);}if(e.key==='ArrowLeft'){e.preventDefault();go(0);}});
+addEventListener('wfshirt',e=>set(e.detail));if(window.__wfShirt)set(window.__wfShirt);
+}
+
+// headline: the last word flickers fast through what kiteboarding is to the crew (white), lands on KITE BØARDING (pink), holds, then goes again
+{
+const sl=document.getElementById('hsw');
+if(sl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const W=[['crew'],['pushing'],['jumping'],['sending','it'],['dedication'],['cøld','waters'],['big','air'],['early','mørnings'],['salt'],['døwn','winders'],['sessiøns'],['støked']],
+    END=['kite','bøarding'],G='ABCDEFGHIJKLMNØPQRSTUVWXYZ#/_<>*';
+  const put=ls=>{sl.innerHTML=ls.map(t=>`<span class="l${t.length>8?' lg':''}">${t}</span>`).join('');};
+  const swap=(ls,fr,done)=>{let f=0;sl.classList.add('g');const T=setInterval(()=>{f++;const k=f/fr;
+      put(ls.map(t=>[...t].map((c,i)=>i/t.length<k?c:G[Math.random()*G.length|0]).join('')));
+      if(f>=fr){clearInterval(T);put(ls);sl.classList.remove('g');done();}},40);};
+  const run=()=>{let i=0;sl.classList.add('w');
+    const step=()=>{if(i<W.length){swap(W[i++],3,()=>setTimeout(step,230));}
+      else{sl.classList.remove('w');swap(END,7,()=>setTimeout(run,6500));}};step();};
+  setTimeout(run,2500);
+}
+}
+// drafting-table cursor: crosshair hairlines and a coordinate readout, for fine pointers only
+{
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const h=document.createElement('div'),v=document.createElement('div'),r=document.createElement('div');h.className='xh';v.className='xv';r.className='xr';r.setAttribute('aria-hidden','true');h.setAttribute('aria-hidden','true');v.setAttribute('aria-hidden','true');
+  document.body.append(h,v,r);
+  addEventListener('pointermove',e=>{if(document.getElementById('pv').classList.contains('on')){h.hidden=v.hidden=r.hidden=true;return;}h.hidden=v.hidden=r.hidden=false;
+    h.style.transform=`translateY(${e.clientY}px)`;v.style.transform=`translateX(${e.clientX}px)`;
+    r.textContent='X '+String(Math.round(e.pageX)).padStart(4,'0')+'  Y '+String(Math.round(e.pageY)).padStart(5,'0');});
+  document.addEventListener('pointerleave',()=>{h.hidden=v.hidden=r.hidden=true;});
+}
+}
+
+</script>
+</body>
+</html>
