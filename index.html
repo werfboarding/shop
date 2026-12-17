@@ -385,10 +385,11 @@ if(sl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const swap=(ls,fr,done)=>{let f=0;sl.classList.add('g');const T=setInterval(()=>{f++;const k=f/fr;
       put(ls.map(t=>[...t].map((c,i)=>i/t.length<k?c:G[Math.random()*G.length|0]).join('')));
       if(f>=fr){clearInterval(T);put(ls);sl.classList.remove('g');done();}},40);};
-  const run=()=>{let i=0;sl.classList.add('w');
+  const run=(i=0)=>{sl.classList.add('w');
     const step=()=>{if(i<W.length){swap(W[i++],3,()=>setTimeout(step,230));}
-      else{sl.classList.remove('w');swap(END,7,()=>setTimeout(run,6500));}};step();};
-  setTimeout(run,2500);
+      else{sl.classList.remove('w');swap(END,7,()=>setTimeout(()=>run(0),6500));}};step();};
+  // open on THE CREW, then straight into the list
+  sl.classList.add('w');put(W[0]);setTimeout(()=>run(1),700);
 }
 }
 // drafting-table cursor: crosshair hairlines and a coordinate readout, for fine pointers only
