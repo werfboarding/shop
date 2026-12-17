@@ -6,7 +6,7 @@
 <title>WĒRF shop</title>
 <meta name="claude:search" content="Shop page for WĒRF tees and rashguards on grey drafting paper with a dot grid and a crosshair cursor. It opens with a wall of security-camera feeds of the crew that change by themselves, taped down among photo prints, that zaps through photos of the kite crew, then a big Riderswear title, then one piece at a time with CAD-style selection grips on hover, a quiet info strip and a dark ride-with-us band. Opening a piece shows an old Linux desktop window with photo, colours, sizes, fit, print and a buy button.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 /* idea: the shop is silent (pale grey, tiny type, floating shirts); the noise lives in one band and in the product view */
 :root{color-scheme:light;--f-disp:'Archivo','Hanken Grotesk',Helvetica,sans-serif;--f-text:'Hanken Grotesk',Helvetica,Arial,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,monospace;--mint:#e2f3d0;--lg:#a8d08a;--mg:#5f9a5a;--dg:#2d5a43;--pk:#f08cbc;--face:#d4ebc2;--hi:#f4fbec;--ink2:#0e1f1c;--bg:#e2f3d0;--ink:#111;--dim:#62625c;--red:#ff1f8e;--blue:#5b2bff;--yel:#e6ff2a;--pink:#35d08a}
@@ -60,7 +60,11 @@ header{transition:background .35s,color .35s,border-color .35s}header.dark{backg
 .cam:hover img,.cam:focus-visible img{filter:grayscale(.3) contrast(1.1) brightness(.95)}
 .cam:focus-visible{outline:2px solid #e9efe9;outline-offset:-2px}
 .hc{position:absolute;inset:0;z-index:6;pointer-events:none;color:#fff;display:grid;place-items:center;padding-top:var(--hh,52px)}
-.hc h1{margin:0;text-align:center;font:900 clamp(40px,min(15vh,11.5vw),160px)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase}
+.hc h1{margin:0;text-align:center;font:700 clamp(40px,min(14.5vh,12.5vw),150px)/.98 var(--f-mono);letter-spacing:-.02em;text-transform:uppercase}
+/* coding look: a block cursor blinks after the last line */
+.hc .sw2 .l:last-child::after{content:"";display:inline-block;width:.52em;height:.74em;margin-left:.06em;vertical-align:-.02em;background:#f7a8cf;animation:cur 1s steps(1) infinite}
+.hc .sw2.w .l:last-child::after{background:#fff}
+@keyframes cur{50%{opacity:0}}
 .hc .sw2{display:block;min-height:1.8em}
 .hc .l .c{display:inline-block;min-width:.32em;transform-origin:50% 55%;background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hc .l .c.f{animation:flap .07s ease-out}
@@ -240,6 +244,54 @@ legend{padding:0 4px;font-weight:700}
 .mrow button:hover{border-color:var(--acc)}
 .mrow img{width:100%;height:130px;object-fit:contain}
 .mrow b{font:700 13px var(--f-disp)}
+/* viewer, agency edition: a clean spec sheet on drafting paper; hairlines, registration marks and mono labels instead of window chrome */
+.pv{--line:#cfcdc6;--ink:#141413;--acc:#141413;padding:clamp(10px,3vw,40px) clamp(8px,3vw,40px) 48px}
+.pv.on{animation:pvin .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pvin{from{opacity:0;transform:translateY(10px)}}
+.pv .out,.pv .inn{border:0}
+.pv .kw{background:#fbfbf9;border:1px solid var(--ink);box-shadow:none;max-width:1180px}
+.pv .ktb{height:auto;min-height:44px;padding:0 0 0 18px;background:none;color:var(--ink);border-bottom:1px solid var(--ink);font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.pv .ktb .ic,.pv .ktb i{display:none}
+.pv .ktb button{width:auto;height:44px;padding:0 18px;background:none;border-left:1px solid var(--ink);display:flex;align-items:center;gap:10px;font:500 11px var(--f-mono);letter-spacing:.08em;color:var(--ink)}
+.pv .ktb button::before{content:"Close"}
+.pv .ktb button:hover{background:var(--ink);color:#fff}
+.pv .kmb,.pv .ksb,.pv .ktask{display:none}
+.pv .kbody{gap:0;padding:0;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.pv .shot{background:#fff;border-right:1px solid var(--ink)}
+.pv .shot::before,.pv .shot::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;z-index:2;border:0 solid #9a988f}
+.pv .shot::before{top:16px;left:16px;border-top-width:1px;border-left-width:1px}
+.pv .shot::after{bottom:16px;right:16px;border-bottom-width:1px;border-right-width:1px}
+.pv .tag{top:auto;bottom:18px;left:46px;background:none;border:0;box-shadow:none;color:#6e6c65;padding:0;font:500 11px var(--f-mono);letter-spacing:.08em}
+.pv .tag::before{content:"[ "}.pv .tag::after{content:" ]"}
+.pv .wfhint{top:18px;right:46px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6e6c65}
+.pv .swd{bottom:12px}
+.pv .swd button::before{width:18px;height:2px;border-radius:0;background:#d4d2cb}
+.pv .swd button[aria-pressed=true]::before{width:34px;border-radius:0;background:var(--ink)}
+.pv .pane{background:none;padding:clamp(22px,3vw,36px);gap:22px}
+.pv .pane h2{font:800 clamp(30px,3.6vw,46px)/.98 var(--f-disp);font-stretch:118%;letter-spacing:-.03em;color:var(--ink)}
+.pv .pane .desc{margin:-8px 0 0;font:15px/1.55 var(--f-text);color:#4a4943}
+.pv .kv{grid-template-columns:110px 1fr;gap:0;border-top:1px solid var(--line);font:12px/1.4 var(--f-mono)}
+.pv .kv dt,.pv .kv dd{padding:10px 0;border-bottom:1px solid var(--line)}
+.pv .kv dt{font-weight:500;color:#77756d;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.pv fieldset{padding:0;border:0}
+.pv legend{padding:0 0 10px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#77756d}
+.pv .cols{gap:12px}
+.pv .cols button{width:30px;height:30px;border:1px solid #bdbbb3}
+.pv .cols button[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:4px}
+.pv .sz{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--ink)}
+.pv .sz .bv{min-height:46px;border:0;border-left:1px solid var(--ink);background:none;font:500 13px var(--f-mono);color:var(--ink)}
+.pv .sz .bv:first-child{border-left:0}
+.pv .sz .bv:hover{background:#efeee9}
+.pv .sz .bv[aria-pressed=true]{background:var(--ink);color:#fff}
+.pv .buy{min-height:54px;background:var(--ink);color:#fff;border:1px solid var(--ink);font:500 12px var(--f-mono);letter-spacing:.1em}
+.pv .buy[aria-disabled=true]{background:none;color:#8a887f;border:1px solid var(--line)}
+.pv .more{max-width:1180px;margin-top:40px}
+.pv .more h3{font:500 11px var(--f-mono);letter-spacing:.1em;color:#5e5c55;margin-bottom:14px}
+.pv .mrow{gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.pv .mrow button{background:#fbfbf9;border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 10px 14px}
+.pv .mrow button:hover{background:#fff}
+.pv .mrow b{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.pv .kbody{grid-template-columns:1fr}.pv .shot{border-right:0;border-bottom:1px solid var(--ink)}.pv .ktb .tt{font-size:10px}}
 </style>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pn">
   <div class="kw out">
@@ -298,7 +350,7 @@ function setBuy(){const b=document.getElementById('pb');
   b.textContent='Buy '+size+' · '+eur(cur.price);document.getElementById('pst').textContent='Size '+size+' selected';b.removeAttribute('aria-disabled');
   b.href=cur.link+(cur.link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(cur.id+'-'+size);}
 function paint(){const s=cur;showSide();window.__wfShirt=s;dispatchEvent(new CustomEvent('wfshirt',{detail:s}));
-  const f=s.name.toLowerCase().replace(/ /g,'_')+'.png';document.getElementById('ptt').textContent=f+' — WĒRF Viewer';document.getElementById('ptk').textContent=f;document.getElementById('pc').textContent=s.col;
+  const f=s.name.toLowerCase().replace(/ /g,'_')+'.png';document.getElementById('ptt').textContent='WĒRF — Riderswear — '+s.name+' — '+s.col;document.getElementById('ptk').textContent=f;document.getElementById('pc').textContent=s.col;
   const d=new Date();document.getElementById('pclk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   document.getElementById('ptag').textContent=s.tag;
   document.getElementById('pn').textContent=s.name;document.getElementById('pd').textContent=s.desc||'';document.getElementById('pp').textContent=eur(s.price);document.getElementById('pfit').textContent=s.fit;document.getElementById('ppr').textContent=s.print;
@@ -328,13 +380,15 @@ const nc=document.createElement('canvas');nc.width=nc.height=128;const nx=nc.get
 for(let i=0;i<nd.data.length;i+=4){const v=Math.random()*255|0;nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=255;}nx.putImageData(nd,0,0);
 document.documentElement.style.setProperty('--noise',`url(${nc.toDataURL()})`);
 const shuffled=[...pool].sort(()=>Math.random()-.5),showing=shuffled.slice(0,12);
-cams.innerHTML=showing.map((n,i)=>`<button class="cam" data-n="${n}" aria-label="Open camera ${i+1} photo"><img src="tv/${n}.webp" alt="" decoding="async"><span class="sl"></span><span class="lb tr"><i></i></span></button>`).join('');
+// where the faces are in each photo, so a tile never crops a head off
+const FOC={"01": "50% 30%", "02": "70% 38%", "03": "65% 42%", "04": "50% 48%", "05": "50% 40%", "07": "45% 22%", "09": "55% 50%", "10": "40% 50%", "11": "50% 40%", "13": "45% 45%", "16": "50% 38%", "17": "60% 35%", "18": "50% 28%", "19": "40% 60%", "20": "50% 22%", "22": "50% 45%", "23": "50% 28%", "26": "50% 42%", "27": "50% 22%", "28": "50% 25%", "29": "50% 42%", "30": "50% 28%", "31": "40% 22%", "32": "50% 36%", "34": "52% 45%", "35": "60% 55%", "36": "45% 50%", "37": "50% 45%", "38": "45% 50%", "41": "40% 50%", "42": "45% 45%", "45": "35% 50%", "46": "45% 55%", "47": "40% 30%", "48": "60% 20%", "49": "35% 22%", "50": "50% 18%", "51": "40% 18%", "52": "40% 12%", "53": "50% 22%"};
+cams.innerHTML=showing.map((n,i)=>`<button class="cam" data-n="${n}" aria-label="Open camera ${i+1} photo"><img src="tv/${n}.webp" alt="" decoding="async" style="object-position:${FOC[n]||'50% 35%'}"><span class="sl"></span><span class="lb tr"><i></i></span></button>`).join('');
 const tiles=[...cams.children];
 const pad=n=>String(n).padStart(2,'0');
 function clock(){const d=new Date(),t=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t);}
 
 function cut(t){if(document.hidden||lbx.classList.contains('on'))return;const vis=tiles.filter(x=>x.offsetParent).map(x=>x.dataset.n);const free=pool.filter(n=>!vis.includes(n));if(!free.length)return;
-  const n=free[Math.random()*free.length|0],im=t.querySelector('img'),pre=new Image();pre.onload=()=>{t.classList.add('cut');setTimeout(()=>{im.src=pre.src;t.dataset.n=n;},90);setTimeout(()=>t.classList.remove('cut'),220);};pre.src='tv/'+n+'.webp';}
+  const n=free[Math.random()*free.length|0],im=t.querySelector('img'),pre=new Image();pre.onload=()=>{t.classList.add('cut');setTimeout(()=>{im.src=pre.src;im.style.objectPosition=FOC[n]||'50% 35%';t.dataset.n=n;},90);setTimeout(()=>t.classList.remove('cut'),220);};pre.src='tv/'+n+'.webp';}
 if(!still)tiles.forEach(t=>{const loop=()=>{cut(t);setTimeout(loop,2600+Math.random()*4200);};setTimeout(loop,800+Math.random()*4000);});
 // big view
 const lbx=document.getElementById('lbx'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt');let at=0,from=null;
