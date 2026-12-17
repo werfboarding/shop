@@ -378,7 +378,7 @@ addEventListener('wfshirt',e=>set(e.detail));if(window.__wfShirt)set(window.__wf
 {
 const sl=document.getElementById('hsw');
 if(sl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const W=[['the','crew'],['sending','it'],['big','air'],['early','mørnings'],['salty','sessiøns']],
+  const W=[['the','crew'],['sending','it'],['cøld','waters'],['early','mørnings'],['salty','sessiøns']],
     END=['kite','bøarding'];
   // same size always: a word longer than BØARDING breaks in half onto two lines, no hyphen
   const fit=ls=>ls.flatMap(t=>t.length>8?[t.slice(0,Math.ceil(t.length/2)),t.slice(Math.ceil(t.length/2))]:[t]);
@@ -394,10 +394,10 @@ if(sl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
         c.textContent=A[Math.random()*A.length|0];c.classList.remove('f');void c.offsetWidth;c.classList.add('f');setTimeout(go,dt);};
       setTimeout(go,i*(slow?28:16)+r*40);});});};
   const run=(i=0)=>{sl.classList.add('w');
-    const step=()=>{if(i<W.length){swap(W[i++],false,()=>setTimeout(step,260));}
+    const step=()=>{if(i<W.length){swap(W[i++],false,()=>setTimeout(step,1300));}
       else{sl.classList.remove('w');swap(END,true,()=>setTimeout(()=>run(0),6500));}};step();};
   // open on THE CREW, then straight into the list
-  sl.classList.add('w');put(W[0]);cur=fit(W[0]);setTimeout(()=>run(1),700);
+  sl.classList.add('w');put(W[0]);cur=fit(W[0]);setTimeout(()=>run(1),1500);
 }
 }
 // drafting-table cursor: crosshair hairlines and a coordinate readout, for fine pointers only
