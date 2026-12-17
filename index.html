@@ -62,6 +62,9 @@ header{transition:background .35s,color .35s,border-color .35s}header.dark{backg
 .hc{position:absolute;inset:0;z-index:6;pointer-events:none;color:#fff;display:grid;place-items:center;padding-top:var(--hh,52px)}
 .hc h1{margin:0;text-align:center;font:900 clamp(40px,min(15vh,11.5vw),160px)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase;filter:drop-shadow(0 0 8px rgba(240,140,188,.35)) drop-shadow(0 2px 14px rgba(0,0,0,.55))}
 .hc .sw2{display:block;min-height:1.8em}
+.hc .l .c{display:inline-block;min-width:.32em;transform-origin:50% 55%;background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hc .l .c.f{animation:flap .07s ease-out}
+@keyframes flap{from{transform:perspective(400px) rotateX(-80deg)}to{transform:none}}
 .hc .sw2.w .l{background:repeating-linear-gradient(0deg,#fff 0 2.5px,#e4e4e4 2.5px 3.5px);-webkit-background-clip:text;background-clip:text}
 .hc .l{display:block;color:transparent;-webkit-text-fill-color:transparent;background:repeating-linear-gradient(0deg,#f7a8cf 0 2.5px,#e88bbb 2.5px 3.5px);-webkit-background-clip:text;background-clip:text}
 .hc small{display:none}
@@ -380,13 +383,21 @@ if(sl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   // same size always: a word longer than BØARDING breaks in half onto two lines, no hyphen
   const fit=ls=>ls.flatMap(t=>t.length>8?[t.slice(0,Math.ceil(t.length/2)),t.slice(Math.ceil(t.length/2))]:[t]);
   const put=ls=>{sl.innerHTML=fit(ls).map(t=>`<span class="l">${t}</span>`).join('');};
-  // plain cut: the word just changes
-  const swap=(ls,slow,done)=>{put(ls);done();};
+  // split-flap like a station board: every letter flips through a few characters before it lands
+  const A='ABCDEFGHIJKLMNØPRSTUVWXYZ';let cur=[];
+  const swap=(ls,slow,done)=>{const to=fit(ls),n=Math.max(to.length,cur.length||1),rows=[];
+    for(let r=0;r<n;r++){const a=(cur[r]||'').toUpperCase(),b=(to[r]||'').toUpperCase(),w=Math.max(a.length,b.length);rows.push({b,w,cells:[]});}
+    sl.innerHTML=rows.map(R=>`<span class="l">${Array.from({length:R.w},()=>'<span class="c"> </span>').join('')}</span>`).join('');
+    const lines=[...sl.querySelectorAll('.l')];let left=0;const steps=slow?11:6,dt=slow?48:34;
+    rows.forEach((R,r)=>{const cs=[...lines[r].children];cs.forEach((c,i)=>{const fin=R.b[i]||'';const a0=((cur[r]||'').toUpperCase()[i])||' ';c.textContent=a0===' '?'\u00a0':a0;
+      left++;let k=0;const go=()=>{k++;if(k>=steps){c.textContent=fin||'\u00a0';c.classList.remove('f');void c.offsetWidth;c.classList.add('f');if(--left===0){cur=to;put(ls);done();}return;}
+        c.textContent=A[Math.random()*A.length|0];c.classList.remove('f');void c.offsetWidth;c.classList.add('f');setTimeout(go,dt);};
+      setTimeout(go,i*(slow?28:16)+r*40);});});};
   const run=(i=0)=>{sl.classList.add('w');
     const step=()=>{if(i<W.length){swap(W[i++],false,()=>setTimeout(step,260));}
       else{sl.classList.remove('w');swap(END,true,()=>setTimeout(()=>run(0),6500));}};step();};
   // open on THE CREW, then straight into the list
-  sl.classList.add('w');put(W[0]);setTimeout(()=>run(1),700);
+  sl.classList.add('w');put(W[0]);cur=fit(W[0]);setTimeout(()=>run(1),700);
 }
 }
 // drafting-table cursor: crosshair hairlines and a coordinate readout, for fine pointers only
