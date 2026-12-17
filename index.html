@@ -63,7 +63,6 @@ header{transition:background .35s,color .35s,border-color .35s}header.dark{backg
 .hc h1{margin:0;text-align:center;font:900 clamp(40px,min(15vh,11.5vw),160px)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase;filter:drop-shadow(0 0 8px rgba(240,140,188,.35)) drop-shadow(0 2px 14px rgba(0,0,0,.55))}
 .hc .sw2{display:block;min-height:1.8em}
 .hc .sw2.w .l{background:repeating-linear-gradient(0deg,#fff 0 2.5px,#e4e4e4 2.5px 3.5px);-webkit-background-clip:text;background-clip:text}
-.hc .l.lg{font-size:.8em;line-height:1.1}
 .hc .sw2.g{animation:gl .09s steps(2) infinite;filter:drop-shadow(-5px 0 rgba(0,229,255,.75)) drop-shadow(5px 0 rgba(255,45,138,.8))}
 @keyframes gl{0%{transform:translate(-3px,1px) skewX(-6deg);clip-path:inset(0 0 38% 0)}50%{transform:translate(4px,-2px) skewX(5deg);clip-path:inset(30% 0 0 0)}100%{transform:none;clip-path:inset(0)}}
 .hc .l{display:block;color:transparent;-webkit-text-fill-color:transparent;background:repeating-linear-gradient(0deg,#f7a8cf 0 2.5px,#e88bbb 2.5px 3.5px);-webkit-background-clip:text;background-clip:text}
@@ -380,7 +379,9 @@ const sl=document.getElementById('hsw');
 if(sl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const W=[['crew'],['pushing'],['jumping'],['sending','it'],['dedication'],['cøld','waters'],['big','air'],['early','mørnings'],['salt'],['døwn','winders'],['sessiøns'],['støked']],
     END=['kite','bøarding'],G='ABCDEFGHIJKLMNØPQRSTUVWXYZ#/_<>*';
-  const put=ls=>{sl.innerHTML=ls.map(t=>`<span class="l${t.length>8?' lg':''}">${t}</span>`).join('');};
+  // same size always: a word longer than BØARDING breaks in half onto two lines, no hyphen
+  const fit=ls=>ls.flatMap(t=>t.length>8?[t.slice(0,Math.ceil(t.length/2)),t.slice(Math.ceil(t.length/2))]:[t]);
+  const put=ls=>{sl.innerHTML=fit(ls).map(t=>`<span class="l">${t}</span>`).join('');};
   const swap=(ls,fr,done)=>{let f=0;sl.classList.add('g');const T=setInterval(()=>{f++;const k=f/fr;
       put(ls.map(t=>[...t].map((c,i)=>i/t.length<k?c:G[Math.random()*G.length|0]).join('')));
       if(f>=fr){clearInterval(T);put(ls);sl.classList.remove('g');done();}},40);};
