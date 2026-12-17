@@ -63,11 +63,6 @@ header{transition:background .35s,color .35s,border-color .35s}header.dark{backg
 .hc h1{margin:0;text-align:center;font:900 clamp(40px,min(15vh,11.5vw),160px)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase;filter:drop-shadow(0 0 8px rgba(240,140,188,.35)) drop-shadow(0 2px 14px rgba(0,0,0,.55))}
 .hc .sw2{display:block;min-height:1.8em}
 .hc .sw2.w .l{background:repeating-linear-gradient(0deg,#fff 0 2.5px,#e4e4e4 2.5px 3.5px);-webkit-background-clip:text;background-clip:text}
-.hc .sw2.zo{animation:zo var(--zd,.09s) ease-in forwards}
-.hc .sw2.zi{animation:zi var(--zd,.11s) ease-out forwards}
-.hc .sw2.zo .l,.hc .sw2.zi .l{background:var(--noise) 0 0/90px 90px;-webkit-background-clip:text;background-clip:text}
-@keyframes zo{0%{transform:scale(1,1);filter:brightness(1)}70%{transform:scale(1.04,.08);filter:brightness(2.2)}100%{transform:scale(.2,.02);filter:brightness(3)}}
-@keyframes zi{0%{transform:scale(1.15,.02);filter:brightness(3)}60%{transform:scale(1,.9);filter:brightness(1.6)}100%{transform:none;filter:none}}
 .hc .l{display:block;color:transparent;-webkit-text-fill-color:transparent;background:repeating-linear-gradient(0deg,#f7a8cf 0 2.5px,#e88bbb 2.5px 3.5px);-webkit-background-clip:text;background-clip:text}
 .hc small{display:none}
 /* the big view */
@@ -385,10 +380,8 @@ if(sl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   // same size always: a word longer than BØARDING breaks in half onto two lines, no hyphen
   const fit=ls=>ls.flatMap(t=>t.length>8?[t.slice(0,Math.ceil(t.length/2)),t.slice(Math.ceil(t.length/2))]:[t]);
   const put=ls=>{sl.innerHTML=fit(ls).map(t=>`<span class="l">${t}</span>`).join('');};
-  // zap like a TV changing channel: the word fills with static, squashes to a line, the next one stretches back out
-  const swap=(ls,slow,done)=>{const d=slow?[150,230]:[80,110];sl.style.setProperty('--zd',d[0]/1000+'s');sl.classList.add('zo');
-    setTimeout(()=>{put(ls);sl.classList.remove('zo');sl.style.setProperty('--zd',d[1]/1000+'s');sl.classList.add('zi');
-      setTimeout(()=>{sl.classList.remove('zi');done();},d[1]);},d[0]);};
+  // plain cut: the word just changes
+  const swap=(ls,slow,done)=>{put(ls);done();};
   const run=(i=0)=>{sl.classList.add('w');
     const step=()=>{if(i<W.length){swap(W[i++],false,()=>setTimeout(step,260));}
       else{sl.classList.remove('w');swap(END,true,()=>setTimeout(()=>run(0),6500));}};step();};
