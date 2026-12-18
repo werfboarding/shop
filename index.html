@@ -600,5 +600,57 @@ const fitDeck=()=>{const sec=h.closest('.rw'),cs=getComputedStyle(sec),avail=sec
  const b2=h.parentNode.getBoundingClientRect();p.style.marginLeft=(r.getBoundingClientRect().left-b2.left)+'px';};
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(fitDeck);addEventListener('resize',fitDeck);addEventListener('load',fitDeck);})();
 </script>
+<div class="zm" id="zm" role="dialog" aria-modal="true" aria-label="Zoomed product photo" hidden>
+ <div class="zbar"><span id="zt">ZOOM</span><button type="button" id="zx">Close ×</button></div>
+ <div class="zs" id="zs"><img id="zi" alt="" draggable="false"></div>
+ <p class="zh" id="zh">Tap or scroll to zoom · drag to move</p>
+</div>
+<style>
+.swt img{cursor:zoom-in}
+.zm{position:fixed;inset:0;z-index:200;background:#fbfbf9;display:flex;flex-direction:column}
+.zm[hidden]{display:none}
+.zbar{display:flex;justify-content:space-between;align-items:stretch;height:44px;border-bottom:1px solid #141413;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.zbar span{display:flex;align-items:center;padding:0 14px}
+.zbar button{all:unset;cursor:pointer;padding:0 16px;border-left:1px solid #141413;display:flex;align-items:center;font:inherit;letter-spacing:inherit;text-transform:uppercase}
+.zbar button:hover,.zbar button:focus-visible{background:#141413;color:#fbfbf9}
+.zs{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:zoom-in;background:radial-gradient(#d6d4ce 1px,transparent 1.3px) 0 0/16px 16px}
+.zs.on{cursor:grab}.zs.drag{cursor:grabbing}
+.zs img{position:absolute;left:50%;top:50%;max-width:94%;max-height:92%;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform}
+.zs img.ease{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.zh{margin:0;padding:10px 14px;border-top:1px solid #141413;font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#54524c;text-align:center}
+</style>
+<script>
+/* product sheet zoom: tap a photo to open it full screen; tap/double-tap, wheel or pinch to zoom, drag to pan */
+(()=>{const zm=document.getElementById('zm'),zs=document.getElementById('zs'),zi=document.getElementById('zi'),zt=document.getElementById('zt');
+let S=1,X=0,Y=0,W=0,H=0,last=null;const MAX=4,STEP=2.6;
+const base=()=>{const r=zs.getBoundingClientRect();zi.style.transform='none';const b=zi.getBoundingClientRect();W=b.width;H=b.height;return r;};
+const clamp=()=>{const r=zs.getBoundingClientRect(),w=W*S,h=H*S;
+ X=w<=r.width?(r.width-w)/2:Math.min(0,Math.max(r.width-w,X));Y=h<=r.height?(r.height-h)/2:Math.min(0,Math.max(r.height-h,Y));};
+const draw=(ease)=>{clamp();zi.classList.toggle('ease',!!ease);zi.style.left='0';zi.style.top='0';zi.style.transform=`translate(${X}px,${Y}px) scale(${S})`;zs.classList.toggle('on',S>1.01);};
+const zoomAt=(ns,cx,cy,ease)=>{ns=Math.max(1,Math.min(MAX,ns));const r=zs.getBoundingClientRect(),px=cx-r.left,py=cy-r.top;X=px-(px-X)*ns/S;Y=py-(py-Y)*ns/S;S=ns;draw(ease);};
+function openZ(img){last=document.activeElement;zi.src=img.currentSrc||img.src;zi.alt=img.alt;zt.textContent=(document.getElementById('ptt')||{}).textContent||'Zoom';
+ zm.hidden=false;document.documentElement.style.overflow='hidden';
+ const go=()=>{zi.style.left='50%';zi.style.top='50%';zi.style.transform='translate(-50%,-50%)';const r=zs.getBoundingClientRect(),b=zi.getBoundingClientRect();W=b.width;H=b.height;S=1;X=(r.width-W)/2;Y=(r.height-H)/2;draw();};
+ zi.complete?go():zi.onload=go;document.getElementById('zx').focus();}
+function closeZ(){zm.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();}
+document.getElementById('zx').addEventListener('click',closeZ);
+addEventListener('keydown',e=>{if(!zm.hidden&&e.key==='Escape'){e.stopImmediatePropagation();closeZ();}},true);
+addEventListener('resize',()=>{if(!zm.hidden){S=1;zi.style.left='50%';zi.style.top='50%';zi.style.transform='translate(-50%,-50%)';const r=zs.getBoundingClientRect(),b=zi.getBoundingClientRect();W=b.width;H=b.height;X=(r.width-W)/2;Y=(r.height-H)/2;draw();}});
+/* open: a tap on a sheet photo that wasn't a swipe */
+let dn=null;document.addEventListener('pointerdown',e=>{const im=e.target.closest('.swt img,#pimg');dn=im?{im,x:e.clientX,y:e.clientY}:null;},true);
+document.addEventListener('pointerup',e=>{if(!dn)return;const d=Math.hypot(e.clientX-dn.x,e.clientY-dn.y);const im=dn.im;dn=null;if(d<8)openZ(im);},true);
+/* gestures inside the zoom */
+const pts=new Map();let moved=0,pinch=null,lastTap=0;
+zs.addEventListener('pointerdown',e=>{zs.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;
+ if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:S};}else zs.classList.add('drag');});
+zs.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ if(pts.size===2&&pinch){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt(pinch.s*d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);}
+ else if(pts.size===1&&S>1){X+=dx;Y+=dy;draw();}});
+const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;zs.classList.remove('drag');
+ if(pts.size===0&&moved<8&&e.type==='pointerup'){const now=Date.now();if(now-lastTap>280){zoomAt(S>1.01?1:STEP,e.clientX,e.clientY,true);}lastTap=now;}};
+zs.addEventListener('pointerup',up);zs.addEventListener('pointercancel',up);
+zs.addEventListener('wheel',e=>{e.preventDefault();zoomAt(S*Math.exp(-e.deltaY*0.0022),e.clientX,e.clientY);},{passive:false});
+})();
+</script>
 </body>
 </html>
