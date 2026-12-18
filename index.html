@@ -122,7 +122,7 @@ header{transition:background .35s,color .35s,border-color .35s}header.dark{backg
 .rw h2{margin:0 auto;max-width:100%;padding-left:.035em;font:900 clamp(30px,9.4vw,132px)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase;color:var(--ink)}
 .rw p{margin:14px 0 0;font:13px/1.5 var(--f-mono);color:var(--dim)}
 </style>
-<section class="rw" id="shop" aria-labelledby="rwt"><h2 id="rwt">Riderswear</h2><p>Apparel engineered for the modern kitesurfer</p></section>
+<section class="rw" id="shop" aria-labelledby="rwt"><div class="rwb"><h2 id="rwt">Riderswear</h2><p id="rws"><span>Apparel engineered for the modern kitesurfer</span></p></div></section>
 
 
 <style>
@@ -130,6 +130,7 @@ header{transition:background .35s,color .35s,border-color .35s}header.dark{backg
 .one{display:grid;place-items:center;padding:clamp(20px,4vh,44px) 16px}
 .one button{background:none;border:0;padding:0;cursor:pointer;text-align:center;width:min(500px,80vw);opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .one.in button{opacity:1;transform:none}
+.one.done button{transition:none}
 .one .ph{position:relative}
 .one .ph{display:inline-block}
 .one .ph::before{content:"";position:absolute;inset:-14px;border:1px dashed #2b6cff;opacity:0;transition:opacity .25s;pointer-events:none;
@@ -346,9 +347,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const eur=n=>n==null?'Price soon':'€'+n;
 const src=(s,side)=>'img/'+s.img+'-'+side+'.webp';
 const vars=s=>SHIRTS.filter(q=>q.d===s.d);
-const item=s=>`<section class="one"><button data-id="${s.id}" aria-label="${esc(s.name)}"><div class="ph" data-f="SELECT  ${esc(s.img)}.png"><img src="cut/${s.img}-b.webp" alt="" loading="lazy"><img src="cut/${s.img}-f.webp" alt="" loading="lazy"></div><span><b>${esc(s.name)}</b><em class="ld">${esc(s.desc||'')}</em>${vars(s).length>1?vars(s).length+' colours':esc(s.col)} · ${esc(eur(s.price))}</span></button></section>`;
+const SPEC={rodeo:['Off water','Mid warmth'],wijk:['Off water','Mid warmth'],trybe:['Off water','High breathability'],box:['Off water','Modest breathability'],'rash-olive':['On water','Fast drying'],'rash-sky':['On water','Fast drying'],'rash-team':['On water','Fast drying']};
+const DS=[...new Set(SHIRTS.map(q=>q.d))];
+const tblock=s=>{const [u,f]=SPEC[s.d]||['Off water','Modest breathability'];const no='RW-'+String(DS.indexOf(s.d)+1).padStart(2,'0');
+ return `<span class="tb"><span class="c lg" title="WĒRFSHØP"><svg aria-hidden="true" class="wsym" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2329 2329"><path d="M1608.98 1869.1100000000001H1349.98L1208.64 1054.1100000000001Q1182.7400000000002 910.1100000000001 1164.98 753.1100000000001Q1147.22 884.1100000000001 1136.12 952.6100000000001Q1125.02 1021.1100000000001 978.5000000000001 1869.1100000000001H719.5000000000001L450.8800000000001 460.1100000000001H672.1400000000001L823.1000000000001 1370.1100000000001L857.1400000000001 1590.1100000000001Q877.8600000000001 1451.1100000000001 897.4700000000001 1324.6100000000001Q917.0800000000002 1198.1100000000001 1045.1000000000001 460.1100000000001H1289.3000000000002L1421.02 1210.1100000000001Q1436.56 1294.1100000000001 1473.5600000000002 1590.1100000000001L1492.0600000000002 1474.1100000000001L1531.28 1244.1100000000001L1657.0800000000002 460.1100000000001H1878.3400000000001Z"/><rect x="322.4" y="1016.7" width="1684.4" height="105.7"/><rect x="322.4" y="1263.2" width="1684.4" height="105.7"/></svg></span><span class="c nm"><span class="k">Product <i>${no}</i></span><b>${esc(s.name)}</b></span><span class="c"><span class="k">Use</span><span class="v">${u}</span></span><span class="c ft"><span class="k">Main feature</span><span class="v">${f}</span></span><span class="c"><span class="k">Fit</span><span class="v">Unisex</span></span></span>`;};
+const item=s=>`<section class="one"><button data-id="${s.id}" aria-label="${esc(s.name)}"><div class="ph" data-f="SELECT  ${esc(s.img)}.png"><img src="cut/${s.img}-b.webp" alt="" loading="lazy"><img src="cut/${s.img}-f.webp" alt="" loading="lazy"></div>${tblock(s)}</button></section>`;
 document.getElementById('l1').innerHTML=SHIRTS.filter((s,i,a)=>a.findIndex(q=>q.d===s.d)===i).map(item).join('');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');setTimeout(()=>e.target.classList.add('done'),900);io.unobserve(e.target);}}),{threshold:.2});
 document.querySelectorAll('.one').forEach(x=>io.observe(x));
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.one button');if(b)open(b.dataset.id);});
 
@@ -478,6 +483,86 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
 }
 }
 
+</script>
+<style>
+/* TYPE SYSTEM — three families, five roles, nothing in between.
+   Display  Archivo wide 800–900   : hero, section title, product names
+   Deck     Archivo wide 500 caps  : the line under a title, tracked to the title's exact width
+   Body     Hanken Grotesk 16/1.55 : descriptions, info copy
+   Label    Plex Mono 500 12 caps  : prices, meta, nav, buttons, spec rows (tracked .12em)
+   Ink      #141413 text · #3a3934 body · #54524c meta (all ≥7:1 on the paper) */
+:root{--t-ink:#141413;--t-body:#3a3934;--t-meta:#54524c;--t-lab:500 12px/1.4 var(--f-mono);--t-trk:.12em}
+body{font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* labels everywhere share one voice */
+header nav{font:var(--t-lab);letter-spacing:var(--t-trk)}
+header nav a{padding:14px 0}
+
+/* section title + deck */
+.rw{padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px);padding-bottom:clamp(20px,3vw,40px);overflow:hidden}
+.rwb{display:inline-block;max-width:100%}
+.rw h2{font-weight:900;line-height:.86;font-size:min(10vw,150px);white-space:nowrap;padding-left:0}
+.rw p{margin:clamp(12px,1.4vw,22px) 0 0;text-align:left;white-space:nowrap;overflow:visible;font:500 13px/1 var(--f-disp);font-stretch:125%;text-transform:uppercase;color:var(--t-ink)}
+.rw p span{display:inline-block}
+
+/* product cards: name → line → meta */
+.one span{margin-top:20px;font:var(--t-lab);letter-spacing:var(--t-trk);text-transform:uppercase;color:var(--t-meta)}
+.one span b{font:800 clamp(20px,2.2vw,24px)/1.1 var(--f-disp);font-stretch:118%;letter-spacing:-.015em;text-transform:none;color:var(--t-ink);margin:0}
+.one span .ld{max-width:34ch;margin:0 auto 12px;font:400 16px/1.5 var(--f-text);letter-spacing:0;text-transform:none;color:var(--t-body)}
+.one .ph::after{font:var(--t-lab);letter-spacing:.06em}
+
+/* footer */
+.gbar{font:400 15px/1.55 var(--f-text);color:var(--t-body)}
+.gl summary,.gl a.lk{font:var(--t-lab);letter-spacing:var(--t-trk);color:var(--t-ink);padding:10px 0}
+.gl .in{font:400 15px/1.55 var(--f-text)}
+.gl small{font:var(--t-lab);letter-spacing:.06em;color:var(--t-meta)}
+
+/* product view */
+.pv .ktb,.pv .ktb button,.pv .tag,.pv .wfhint,.pv legend,.pv .more h3,.pv .mrow b,.pv .buy{font:var(--t-lab);letter-spacing:var(--t-trk)}
+.pv .ktb .tt{font-size:12px}
+.pv .tag,.pv .wfhint,.pv legend,.pv .more h3{color:var(--t-meta)}
+.pv .wfhint b{color:#9a988f}
+.pv .wfhint b.on{color:var(--t-ink)}
+.pv .pane h2{line-height:1}
+.pv .pane .desc{margin:-6px 0 0;font:400 16px/1.55 var(--f-text);color:var(--t-body)}
+.pv .kv{font:500 13px/1.4 var(--f-mono)}
+.pv .kv dt{font:var(--t-lab);letter-spacing:var(--t-trk);color:var(--t-meta)}
+.pv .kv dd{color:var(--t-ink)}
+.pv .sz .bv{font:500 14px var(--f-mono)}
+.pv .buy[aria-disabled=true]{color:var(--t-meta);border-color:#bdbbb3}
+@media(max-width:760px){.pv .ktb .tt{font-size:11px;letter-spacing:.08em}}
+.pv .ktb button{text-transform:uppercase}
+/* legibility: text sits on solid paper, so the dot grid never runs through letters */
+
+/* product title = CAD title block (cartiglio): small, glass, W mark in the corner cell */
+.one .tb{display:grid;grid-template-columns:52px 1fr 1.35fr .9fr;width:min(400px,100%);margin:16px auto 0;text-align:left;color:var(--t-ink);letter-spacing:0;text-transform:uppercase;
+ border:1px solid rgba(20,20,19,.75);border-radius:2px;background:rgba(240,239,236,.2);-webkit-backdrop-filter:blur(2px) saturate(1.6);backdrop-filter:blur(2px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -18px rgba(0,0,0,.35)}
+.one .tb span{margin:0}
+.one .tb .c{display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:6px 8px 7px;border-left:1px solid rgba(20,20,19,.75);border-top:1px solid rgba(20,20,19,.75);min-height:40px}
+.one .tb .lg{grid-row:1/3;grid-column:1;border:0;display:grid;place-items:center;padding:6px}
+.one .tb .wsym{width:34px;height:34px;color:var(--t-ink)}
+.one .tb .nm{grid-column:2/5;border-top:0}
+.one .tb .k{display:flex;justify-content:space-between;gap:6px;font:500 8.5px/1 var(--f-mono);letter-spacing:.1em;color:var(--t-meta);white-space:nowrap}
+.one .tb .k i{font-style:normal;color:var(--t-ink)}
+.one .tb .nm b{margin:0;color:var(--t-ink);font:800 clamp(15px,3.4vw,18px)/1 var(--f-disp);font-stretch:118%;letter-spacing:-.01em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one .tb .v{color:var(--t-ink);font:500 10.5px/1 var(--f-mono);letter-spacing:.08em;white-space:nowrap}
+.one .tb .ft .v{white-space:normal;line-height:1.2}
+.one .tb .ix i{width:8px;height:8px;border:1px solid var(--t-ink)}
+.one .tb .ix i.on{background:var(--t-ink)}
+@media(max-width:400px){.one .tb .k{font-size:8px;letter-spacing:.05em}.one .tb{grid-template-columns:44px 1fr 1.35fr .9fr}.one .tb .wsym{width:30px;height:30px}}
+.one button:hover .tb,.one button:focus-visible .tb{border-color:#2b6cff}
+.one button:focus-visible .tb .nm b{text-decoration:underline}
+</style>
+<script>
+/* deck line: same width as RIDERSWEAR, always. Size it so tracking lands near .16em, then track it to the exact width */
+(()=>{const h=document.getElementById('rwt'),p=document.getElementById('rws'),t=p.firstChild;
+const fitDeck=()=>{const sec=h.closest('.rw'),cs=getComputedStyle(sec),avail=sec.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);h.style.fontSize='100px';const r0=document.createRange();r0.selectNodeContents(h);h.style.fontSize=Math.min(170,avail*100/r0.getBoundingClientRect().width)+'px';
+ const r=document.createRange();r.selectNodeContents(h);const W=r.getBoundingClientRect().width;
+ p.style.position='absolute';p.style.width='auto';p.style.marginLeft='0';const n=t.textContent.length;t.style.letterSpacing='0';p.style.fontSize='100px';const per=t.getBoundingClientRect().width/100;
+ let fs=W/(per+(n-1)*.16);fs=Math.max(11,Math.min(24,fs));p.style.fontSize=fs+'px';
+ const nat=t.getBoundingClientRect().width,ls=(W-nat)/(n-1);t.style.letterSpacing=ls+'px';t.style.marginRight=(-ls)+'px';p.style.width=W+'px';p.style.position='';
+ const b2=h.parentNode.getBoundingClientRect();p.style.marginLeft=(r.getBoundingClientRect().left-b2.left)+'px';};
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitDeck);addEventListener('resize',fitDeck);addEventListener('load',fitDeck);})();
 </script>
 </body>
 </html>
