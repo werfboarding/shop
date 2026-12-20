@@ -355,7 +355,7 @@ const SHIRTS=[
  {id:'rash-sky',d:'rash-sky',sw:'#a25650',name:'Rashguard 02',col:'Terracotta',price:60,img:'rash-sky',flip:['front','back'],tag:'Rashguard',fit:'Slim, long sleeve',print:'All-over sublimation',desc:"Long sleeve, slim fit, sits flat under the harness. Print won't crack or peel.",link:'https://buy.stripe.com/cNidR81XlaaSby573zew803'},
  {id:'rash-team',d:'rash-team',sw:'#8fb8c4',name:'Rashguard 03',col:'Ice blue',price:60,img:'rash-team',flip:['front','back'],tag:'Rashguard',fit:'Slim, long sleeve',print:'All-over sublimation',desc:"Long sleeve, slim fit, sits flat under the harness. Print won't crack or peel.",link:'https://buy.stripe.com/bJe8wOgSfbeW7hP9bHew804'},
 ];
-const ORDER=['rash-olive','rash-sky','rash-team','box-white','werf-box','wfb-red','wfb-purple','qd-charcoal','qd-navy','qd-mauve','jsi-bone','jsi-charcoal','wijkifornia','varsity-navy','flatday-sky','post-session','wfbh-apricot','wfbh-coffee','wfbh-lilac','ch-forest','ch-mint','ch-pink'];SHIRTS.sort((x,y)=>(ORDER.indexOf(x.id)+1||99)-(ORDER.indexOf(y.id)+1||99));
+const ORDER=['rash-olive','rash-sky','rash-team','box-white','werf-box','wfb-purple','wfb-red','qd-charcoal','qd-navy','qd-mauve','jsi-bone','jsi-charcoal','wijkifornia','varsity-navy','flatday-sky','post-session','wfbh-apricot','wfbh-coffee','wfbh-lilac','ch-forest','ch-mint','ch-pink'];SHIRTS.sort((x,y)=>(ORDER.indexOf(x.id)+1||99)-(ORDER.indexOf(y.id)+1||99));
 const SIZES=['S','M','L','XL','XXL'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n==null?'Price soon':'€'+n;
