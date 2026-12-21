@@ -737,14 +737,14 @@ zs.addEventListener('wheel',e=>{e.preventDefault();zoomAt(S*Math.exp(-e.deltaY*0
 /* build your kit */
 (()=>{
 const KT=[
- {n:'Just Send It Tee',v:[{k:'rt-grey',id:'jsi-charcoal',c:'Dark grey',s:'#55595c'},{k:'rt-khaki',id:'jsi-bone',c:'Pale khaki',s:'#d6c491'}]},
- {n:'Training Team Tee',v:[{k:'ru-plum',id:'qd-mauve',c:'Plum purple',s:'#5a4d56'},{k:'mt-grey',id:'qd-charcoal',c:'Dark grey',s:'#3e4442'}]},
- {n:'Wijkifornia Tee',v:[{k:'ru-wblack',id:'wijkifornia',c:'Washed black',s:'#3a3839'}]},
- {n:'Box Logo Tee',v:[{k:'r-black',id:'werf-box',c:'Carbon',s:'#1c1c1d'}]},
- {n:'Team Kit Hoodie',v:[{k:'ut-grey',id:'ch-green',c:'Fit preview',s:'#a7a8a5'}]},
- {n:'Werfboarding Hoodie',v:[{k:'rw-lilac',id:'wfbh-lilac',c:'Light purple',s:'#e3cdee'}]},
- {n:'Post Session Hoodie',v:[{k:'zip-grey',id:'post-session',c:'Fit preview',s:'#b9b9b7'}]}];
-const KB=[{n:'Team Kit Sweatpants',v:[{k:'ub-grey',id:'cp-green',c:'Fit preview',s:'#b5b6b3'}]},{n:'None',v:[]}];
+ {n:'Just Send It Tee',v:[{k:'rt-grey',id:'jsi-charcoal',p:45,c:'Dark grey',s:'#55595c'},{k:'rt-khaki',id:'jsi-bone',p:45,c:'Pale khaki',s:'#d6c491'}]},
+ {n:'Training Team Tee',v:[{k:'ru-plum',id:'qd-mauve',p:45,c:'Plum purple',s:'#5a4d56'},{k:'mt-grey',id:'qd-charcoal',p:45,c:'Dark grey',s:'#3e4442'}]},
+ {n:'Wijkifornia Tee',v:[{k:'ru-wblack',id:'wijkifornia',p:45,c:'Washed black',s:'#3a3839'}]},
+ {n:'Box Logo Tee',v:[{k:'r-black',id:'werf-box',p:45,c:'Carbon',s:'#1c1c1d'}]},
+ {n:'Team Kit Hoodie',v:[{k:'ut-grey',id:'ch-green',p:75,c:'Fit preview',s:'#a7a8a5'}]},
+ {n:'Werfboarding Hoodie',v:[{k:'rw-lilac',id:'wfbh-lilac',p:75,c:'Light purple',s:'#e3cdee'}]},
+ {n:'Post Session Hoodie',v:[{k:'zip-grey',id:'post-session',p:75,c:'Fit preview',s:'#b9b9b7'}]}];
+const KB=[{n:'Team Kit Sweatpants',v:[{k:'ub-grey',id:'cp-green',p:65,c:'Fit preview',s:'#b5b6b3'}]},{n:'None',v:[]}];
 const AN=[['f','Front'],['q','3/4'],['s','Side'],['b','Back']];
 const HAS={'ru-plum':'fqs','ru-wblack':'fsb','rt-khaki':'fsb'};
 const pick=(k,a)=>{const h=HAS[k]||'fqsb';if(h.includes(a))return a;return a==='q'?'f':a==='b'?(h.includes('s')?'s':'q'):'f'};
@@ -763,7 +763,7 @@ function draw(){
 function list(){
  grid($('bkt'),KT,t);grid($('bkb'),KB,b);cols($('bktc'),KT[t],tv);cols($('bkbc'),KB[b],bv);
  const it=[[KT[t],KT[t].v[tv]],[KB[b],KB[b].v[bv]]].filter(x=>x[1]);let sum=0;
- $('bkl').innerHTML=it.map(([p,v])=>{const s=P(v.id);const pr=s?s.price:0;sum+=pr;return `<a href="#${v.id}"><img src="kit/${v.k}-t.webp" alt="" width="48" height="48" style="object-fit:cover;object-position:top"><span><b>${p.n}</b><i>${v.c==='Fit preview'?'Pick colour on page':v.c}${pr?' · '+eu(pr):''}</i></span><em>Size + buy →</em></a>`}).join('')+`<div class="bkt"><span>Kit total</span><span>${eu(sum)}</span></div>`;
+ $('bkl').innerHTML=it.map(([p,v])=>{const s=P(v.id);const pr=s?s.price:(v.p||0);sum+=pr;return `<a href="#${v.id}"><img src="kit/${v.k}-t.webp" alt="" width="48" height="48" style="object-fit:cover;object-position:top"><span><b>${p.n}</b><i>${v.c==='Fit preview'?'Pick colour on page':v.c}${pr?' · '+eu(pr):''}</i></span><em>Size + buy →</em></a>`}).join('')+`<div class="bkt"><span>Kit total</span><span>${eu(sum)}</span></div>`;
  draw();
 }
 $('bkt').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;t=+x.dataset.i;tv=0;list()});
