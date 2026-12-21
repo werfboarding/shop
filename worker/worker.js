@@ -5,133 +5,7 @@
 // (run: python3 worker/sync.py).
 
 // CATALOG-START
-const CATALOG = {
- "jsi-bone": {
-  "name": "Just Send It Tee",
-  "col": "Pale khaki",
-  "price": 45
- },
- "jsi-charcoal": {
-  "name": "Just Send It Tee",
-  "col": "Dark grey",
-  "price": 45
- },
- "post-session": {
-  "name": "Post Session Hoodie",
-  "col": "Black, black zip",
-  "price": 75
- },
- "wfbh-coffee": {
-  "name": "Werfboarding Hoodie",
-  "col": "Coffee",
-  "price": 75
- },
- "wfbh-apricot": {
-  "name": "Werfboarding Hoodie",
-  "col": "Apricot",
-  "price": 75
- },
- "wfbh-lilac": {
-  "name": "Werfboarding Hoodie",
-  "col": "Light purple",
-  "price": 75
- },
- "ch-green": {
-  "name": "Team Kit Hoodie",
-  "col": "Washed green",
-  "price": 75
- },
- "ch-navy": {
-  "name": "Team Kit Hoodie",
-  "col": "Washed navy",
-  "price": 75
- },
- "ch-purple": {
-  "name": "Team Kit Hoodie",
-  "col": "Washed purple",
-  "price": 75
- },
- "ch-rose": {
-  "name": "Team Kit Hoodie",
-  "col": "Washed rose",
-  "price": 75
- },
- "cp-green": {
-  "name": "Team Kit Sweatpants",
-  "col": "Washed green",
-  "price": 65
- },
- "cp-navy": {
-  "name": "Team Kit Sweatpants",
-  "col": "Washed navy",
-  "price": 65
- },
- "cp-purple": {
-  "name": "Team Kit Sweatpants",
-  "col": "Washed purple",
-  "price": 65
- },
- "cp-rose": {
-  "name": "Team Kit Sweatpants",
-  "col": "Washed rose",
-  "price": 65
- },
- "wfb-red": {
-  "name": "Werfboarding Tee",
-  "col": "Ancora red",
-  "price": 45
- },
- "wfb-purple": {
-  "name": "Werfboarding Tee",
-  "col": "Washed purple",
-  "price": 45
- },
- "qd-mauve": {
-  "name": "Training Team Tee",
-  "col": "Plum purple",
-  "price": 45
- },
- "qd-charcoal": {
-  "name": "Training Team Tee",
-  "col": "Dark grey",
-  "price": 45
- },
- "qd-navy": {
-  "name": "Training Team Tee",
-  "col": "Midnight blue",
-  "price": 45
- },
- "wijkifornia": {
-  "name": "Wijkifornia Tee",
-  "col": "Washed black",
-  "price": 45
- },
- "werf-box": {
-  "name": "Box Logo Tee",
-  "col": "Carbon grey",
-  "price": 45
- },
- "box-white": {
-  "name": "Box Logo Tee",
-  "col": "Oat grey",
-  "price": 45
- },
- "rash-olive": {
-  "name": "Rashguard 01",
-  "col": "Olive",
-  "price": 60
- },
- "rash-sky": {
-  "name": "Rashguard 02",
-  "col": "Terracotta",
-  "price": 60
- },
- "rash-team": {
-  "name": "Rashguard 03",
-  "col": "Ice blue",
-  "price": 60
- }
-};
+const CATALOG = {"jsi-bone":{"name":"Just Send It Tee","col":"Pale khaki","price":45},"jsi-charcoal":{"name":"Just Send It Tee","col":"Dark grey","price":45},"post-session":{"name":"Post Session Hoodie","col":"Black, black zip","price":75},"wfbh-coffee":{"name":"Werfboarding Hoodie","col":"Coffee","price":75},"wfbh-apricot":{"name":"Werfboarding Hoodie","col":"Apricot","price":75},"wfbh-lilac":{"name":"Werfboarding Hoodie","col":"Light purple","price":75},"ch-green":{"name":"Team Kit Hoodie","col":"Washed green","price":75},"ch-navy":{"name":"Team Kit Hoodie","col":"Washed navy","price":75},"ch-purple":{"name":"Team Kit Hoodie","col":"Washed purple","price":75},"ch-rose":{"name":"Team Kit Hoodie","col":"Washed rose","price":75},"cp-green":{"name":"Team Kit Sweatpants","col":"Washed green","price":65},"cp-navy":{"name":"Team Kit Sweatpants","col":"Washed navy","price":65},"cp-purple":{"name":"Team Kit Sweatpants","col":"Washed purple","price":65},"cp-rose":{"name":"Team Kit Sweatpants","col":"Washed rose","price":65},"wfb-red":{"name":"Werfboarding Tee","col":"Ancora red","price":45},"wfb-purple":{"name":"Werfboarding Tee","col":"Washed purple","price":45},"qd-mauve":{"name":"Training Team Tee","col":"Plum purple","price":45},"qd-charcoal":{"name":"Training Team Tee","col":"Dark grey","price":45},"qd-navy":{"name":"Training Team Tee","col":"Midnight blue","price":45},"wijkifornia":{"name":"Wijkifornia Tee","col":"Washed black","price":45},"werf-box":{"name":"Box Logo Tee","col":"Carbon grey","price":45},"box-white":{"name":"Box Logo Tee","col":"Oat grey","price":45},"rash-olive":{"name":"Rashguard 01","col":"Olive","price":60},"rash-sky":{"name":"Rashguard 02","col":"Terracotta","price":60},"rash-team":{"name":"Rashguard 03","col":"Ice blue","price":60}};
 // CATALOG-END
 
 const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
@@ -173,6 +47,7 @@ export default {
     f.set('client_reference_id', 'kit-' + items.map(i => i.id + '-' + i.size).join('_').slice(0, 190));
     f.set('metadata[kit]', items.map(i => i.id + ':' + i.size).join(', ').slice(0, 490));
     f.set('phone_number_collection[enabled]', 'true');
+    f.set('automatic_tax[enabled]', 'true'); // same as the shop's Payment Links; prices include VAT
     COUNTRIES.forEach((c, i) => f.set(`shipping_address_collection[allowed_countries][${i}]`, c));
     if (env.SHIPPING_RATE) f.set('shipping_options[0][shipping_rate]', env.SHIPPING_RATE);
     items.forEach((it, i) => {
@@ -180,6 +55,7 @@ export default {
       f.set(`line_items[${i}][quantity]`, '1');
       f.set(`line_items[${i}][price_data][currency]`, 'eur');
       f.set(`line_items[${i}][price_data][unit_amount]`, String(p.price * 100));
+      f.set(`line_items[${i}][price_data][tax_behavior]`, 'inclusive');
       f.set(`line_items[${i}][price_data][product_data][name]`, `${p.name} · ${p.col} · ${it.size}`);
       f.set(`line_items[${i}][price_data][product_data][metadata][id]`, it.id);
       f.set(`line_items[${i}][price_data][product_data][metadata][size]`, it.size);
