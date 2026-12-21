@@ -484,7 +484,7 @@ document.getElementById('pcol').addEventListener('click',e=>{const b=e.target.cl
 const KC=q=>/hoodie/.test(q.d)?'hood':q.d==='crest-pants'?'bot':'tee';
 let K={tee:null,hood:null,bot:null},KV='front',KS={};
 // Cloudflare Worker that creates one Stripe checkout for the whole kit; empty = button shows Coming soon
-const KIT_API='';
+const KIT_API='https://werf-kit-checkout.werfboarding.workers.dev';
 const KF=(q,v)=>`cut/${q.img}-${(q.flip||['back','front'])[0]===v?'b':'f'}.webp`; // file for front or back
 function kitInit(s){K={tee:null,hood:null,bot:null};KV='front';K[KC(s)]=s;
   const m=s.set&&SHIRTS.find(q=>q.set===s.set&&q.d!==s.d&&q.col===s.col);
