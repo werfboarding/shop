@@ -1,0 +1,197 @@
+// WĒRF kit checkout: turns a kit (pieces + sizes) into one Stripe Checkout and returns its URL.
+// Deploy on Cloudflare Workers. Secret needed: STRIPE_SECRET_KEY (set it in Cloudflare, never in this file).
+// Optional vars: SHIPPING_RATE (a Stripe shipping rate id, shr_...), ALLOWED_ORIGINS (comma list).
+// Prices live HERE, not in the browser, so nobody can change what they pay. Keep in sync with SHIRTS in index.html
+// (run: python3 worker/sync.py).
+
+// CATALOG-START
+const CATALOG = {
+ "jsi-bone": {
+  "name": "Just Send It Tee",
+  "col": "Pale khaki",
+  "price": 45
+ },
+ "jsi-charcoal": {
+  "name": "Just Send It Tee",
+  "col": "Dark grey",
+  "price": 45
+ },
+ "post-session": {
+  "name": "Post Session Hoodie",
+  "col": "Black, black zip",
+  "price": 75
+ },
+ "wfbh-coffee": {
+  "name": "Werfboarding Hoodie",
+  "col": "Coffee",
+  "price": 75
+ },
+ "wfbh-apricot": {
+  "name": "Werfboarding Hoodie",
+  "col": "Apricot",
+  "price": 75
+ },
+ "wfbh-lilac": {
+  "name": "Werfboarding Hoodie",
+  "col": "Light purple",
+  "price": 75
+ },
+ "ch-green": {
+  "name": "Team Kit Hoodie",
+  "col": "Washed green",
+  "price": 75
+ },
+ "ch-navy": {
+  "name": "Team Kit Hoodie",
+  "col": "Washed navy",
+  "price": 75
+ },
+ "ch-purple": {
+  "name": "Team Kit Hoodie",
+  "col": "Washed purple",
+  "price": 75
+ },
+ "ch-rose": {
+  "name": "Team Kit Hoodie",
+  "col": "Washed rose",
+  "price": 75
+ },
+ "cp-green": {
+  "name": "Team Kit Sweatpants",
+  "col": "Washed green",
+  "price": 65
+ },
+ "cp-navy": {
+  "name": "Team Kit Sweatpants",
+  "col": "Washed navy",
+  "price": 65
+ },
+ "cp-purple": {
+  "name": "Team Kit Sweatpants",
+  "col": "Washed purple",
+  "price": 65
+ },
+ "cp-rose": {
+  "name": "Team Kit Sweatpants",
+  "col": "Washed rose",
+  "price": 65
+ },
+ "wfb-red": {
+  "name": "Werfboarding Tee",
+  "col": "Ancora red",
+  "price": 45
+ },
+ "wfb-purple": {
+  "name": "Werfboarding Tee",
+  "col": "Washed purple",
+  "price": 45
+ },
+ "qd-mauve": {
+  "name": "Training Team Tee",
+  "col": "Plum purple",
+  "price": 45
+ },
+ "qd-charcoal": {
+  "name": "Training Team Tee",
+  "col": "Dark grey",
+  "price": 45
+ },
+ "qd-navy": {
+  "name": "Training Team Tee",
+  "col": "Midnight blue",
+  "price": 45
+ },
+ "wijkifornia": {
+  "name": "Wijkifornia Tee",
+  "col": "Washed black",
+  "price": 45
+ },
+ "werf-box": {
+  "name": "Box Logo Tee",
+  "col": "Carbon grey",
+  "price": 45
+ },
+ "box-white": {
+  "name": "Box Logo Tee",
+  "col": "Oat grey",
+  "price": 45
+ },
+ "rash-olive": {
+  "name": "Rashguard 01",
+  "col": "Olive",
+  "price": 60
+ },
+ "rash-sky": {
+  "name": "Rashguard 02",
+  "col": "Terracotta",
+  "price": 60
+ },
+ "rash-team": {
+  "name": "Rashguard 03",
+  "col": "Ice blue",
+  "price": 60
+ }
+};
+// CATALOG-END
+
+const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+const SHOP = 'https://shop.werfboarding.com';
+const COUNTRIES = ['NL','BE','DE','FR','IT','ES','PT','AT','IE','LU','DK','SE','FI','PL','CZ','GR','HU','RO','SK','SI','HR','BG','EE','LV','LT','MT','CY','GB','CH','NO','US'];
+
+function cors(req, env) {
+  const o = req.headers.get('Origin') || '';
+  const ok = [SHOP, ...(env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean)];
+  return {
+    'Access-Control-Allow-Origin': ok.includes(o) ? o : SHOP,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Vary': 'Origin',
+  };
+}
+const json = (data, status, h) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...h } });
+
+export default {
+  async fetch(req, env) {
+    const h = cors(req, env);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+    if (req.method !== 'POST') return json({ error: 'POST only' }, 405, h);
+    if (!env.STRIPE_SECRET_KEY) return json({ error: 'Checkout not configured' }, 500, h);
+
+    let body;
+    try { body = await req.json(); } catch { return json({ error: 'Bad JSON' }, 400, h); }
+    const items = Array.isArray(body && body.items) ? body.items : [];
+    if (!items.length || items.length > 6) return json({ error: 'Kit must have 1 to 6 pieces' }, 400, h);
+    for (const it of items) {
+      if (!CATALOG[it.id]) return json({ error: 'Unknown piece ' + it.id }, 400, h);
+      if (!SIZES.includes(it.size)) return json({ error: 'Pick a size for every piece' }, 400, h);
+    }
+
+    const f = new URLSearchParams();
+    f.set('mode', 'payment');
+    f.set('success_url', SHOP + '/?order=thanks');
+    f.set('cancel_url', SHOP + '/#kit');
+    f.set('client_reference_id', 'kit-' + items.map(i => i.id + '-' + i.size).join('_').slice(0, 190));
+    f.set('metadata[kit]', items.map(i => i.id + ':' + i.size).join(', ').slice(0, 490));
+    f.set('phone_number_collection[enabled]', 'true');
+    COUNTRIES.forEach((c, i) => f.set(`shipping_address_collection[allowed_countries][${i}]`, c));
+    if (env.SHIPPING_RATE) f.set('shipping_options[0][shipping_rate]', env.SHIPPING_RATE);
+    items.forEach((it, i) => {
+      const p = CATALOG[it.id];
+      f.set(`line_items[${i}][quantity]`, '1');
+      f.set(`line_items[${i}][price_data][currency]`, 'eur');
+      f.set(`line_items[${i}][price_data][unit_amount]`, String(p.price * 100));
+      f.set(`line_items[${i}][price_data][product_data][name]`, `${p.name} · ${p.col} · ${it.size}`);
+      f.set(`line_items[${i}][price_data][product_data][metadata][id]`, it.id);
+      f.set(`line_items[${i}][price_data][product_data][metadata][size]`, it.size);
+    });
+
+    const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: f,
+    });
+    const s = await r.json();
+    if (!r.ok) return json({ error: (s.error && s.error.message) || 'Stripe error' }, 502, h);
+    return json({ url: s.url }, 200, h);
+  },
+};

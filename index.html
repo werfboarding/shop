@@ -131,7 +131,7 @@ header{transition:background .35s,color .35s,border-color .35s}header.dark{backg
 .pset span{flex:1;display:flex;flex-direction:column;gap:3px}.pset b{font:600 14px var(--f-disp)}.pset i{font:500 11px var(--f-mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
 .pset em{font:500 11px var(--f-mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em}
 </style>
-<section class="rw" id="shop" aria-labelledby="rwt"><div class="rwb"><h2 id="rwt">Riderswear</h2><p id="rws"><span>Apparel engineered for the modern kitesurfer</span></p></div></section>
+<section class="rw" id="shop" aria-labelledby="rwt"><div class="rwb"><h2 id="rwt">Riderswear</h2><p id="rws"><span>Apparel engineered for the modern kitesurfer</span></p><a class="kbb" href="#kit">Build your kit <span aria-hidden="true">→</span></a></div></section>
 
 
 <style>
@@ -336,18 +336,25 @@ legend{padding:0 4px;font-weight:700}
 @media(max-width:760px){.kbr{border-left:0;border-top:1px solid var(--ink)}}
 .kbr h4{margin:0;padding:14px 16px 8px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 #kbsum{flex:1;display:flex;flex-direction:column}
-.kbsi{flex:1 1 0;max-height:210px;display:grid;grid-template-columns:96px 1fr auto;gap:6px 14px;align-content:center;align-items:center;padding:12px 16px;border-top:1px dashed #c9c7c0}
-.kbsi img{grid-row:span 3;width:96px;height:96px;object-fit:contain}
+.kbsi{flex:1 1 0;max-height:230px;display:grid;grid-template-columns:96px 1fr auto;gap:6px 14px;align-content:center;align-items:center;padding:12px 16px;border-top:1px dashed #c9c7c0}
+.kbsi img{grid-row:span 4;width:96px;height:96px;object-fit:contain}
 @media(max-width:760px){.kbsi{grid-template-columns:64px 1fr auto}.kbsi img{width:64px;height:64px}}
 .kbsi b{font:600 15px/1.2 var(--f-disp)}.kbsi i{font:500 11px var(--f-mono);font-style:normal;letter-spacing:.04em;color:var(--dim)}
 .kbsi .kvc{display:flex;gap:7px;grid-column:2}
 .kbsi .kvc button{width:18px;height:18px;border-radius:50%;border:1px solid #c9c7c0;background:var(--s);cursor:pointer;padding:0}
 .kbsi .kvc button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
-.kbsi .ka{grid-column:3;grid-row:1/span 3;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.kbsi .ka{grid-column:3;grid-row:1/span 4;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .kbsi .ka button{background:none;border:1px solid var(--ink);padding:5px 9px;font:500 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
 .kbsi .ka button.x{border-color:#c9c7c0;color:var(--dim)}
 .kbsi .ka button:hover{background:var(--ink);color:#fff}
-.kbt{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding:16px;border-top:1px solid var(--ink);font:700 18px var(--f-disp)}
+.kbt{margin-top:auto;padding:16px;border-top:1px solid var(--ink)}
+.kbtl{display:flex;justify-content:space-between;align-items:baseline;font:700 18px var(--f-disp);margin-bottom:12px}
+.kbuy{display:block;width:100%;padding:14px;background:var(--ink);color:#fff;border:1px solid var(--ink);font:600 13px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.kbuy:hover{background:#000}.kbuy[aria-disabled=true]{background:#fbfbf9;color:var(--dim);border-color:#c9c7c0;cursor:default}
+.kbm{margin:8px 0 0;font:11px var(--f-mono);color:#c0392b}.kbm:empty{display:none}
+.ksz{grid-column:2;display:flex;flex-wrap:wrap;gap:4px}
+.ksz button{min-width:30px;padding:4px 6px;background:#fff;border:1px solid #c9c7c0;font:500 10px var(--f-mono);cursor:pointer;color:var(--ink)}
+.ksz button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .kbt small{font:11px var(--f-mono);color:var(--dim);font-weight:400}
 .kbo{display:flex;overflow-x:auto;border:1px solid var(--ink);border-top:0;background:#fbfbf9;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .kbi{flex:0 0 132px;scroll-snap-align:start;border-right:1px dashed #c9c7c0;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;background:none;border-top:0;border-bottom:0;border-left:0;cursor:pointer;text-align:center;font:inherit;color:var(--ink)}
@@ -455,7 +462,9 @@ document.getElementById('pset').addEventListener('click',e=>{const b=e.target.cl
 document.getElementById('pmore').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s)return;cur=s;size=null;side='b';paint();document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed','false'));setBuy();pv.scrollTo({top:0,behavior:'smooth'});});
 document.getElementById('pcol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s||s===cur)return;cur=s;paint();setBuy();});
 const KC=q=>/hoodie/.test(q.d)?'hood':q.d==='crest-pants'?'bot':'tee';
-let K={tee:null,hood:null,bot:null},KV='front';
+let K={tee:null,hood:null,bot:null},KV='front',KS={};
+// Cloudflare Worker that creates one Stripe checkout for the whole kit; empty = button shows Coming soon
+const KIT_API='';
 const KF=(q,v)=>`cut/${q.img}-${(q.flip||['back','front'])[0]===v?'b':'f'}.webp`; // file for front or back
 function kitInit(s){K={tee:null,hood:null,bot:null};KV='front';K[KC(s)]=s;
   const m=s.set&&SHIRTS.find(q=>q.set===s.set&&q.d!==s.d&&q.col===s.col);
@@ -482,8 +491,15 @@ function kitDraw(){const c=document.getElementById('kbc');const P=kpos();
   document.getElementById('kbl').innerHTML=D.map(q=>{const on=K[KC(q)]&&K[KC(q)].d===q.d,sel=on?K[KC(q)]:q;
     return `<button type="button" class="kbi${on?' on':''}" data-d="${q.d}" aria-pressed="${on}"><img src="${KF(sel,'front')}" alt="" loading="lazy"><b>${esc(q.name)}</b><i>${eur(q.price)}</i><em aria-hidden="true">${on?'✓':'+'}</em></button>`}).join('');
   const L=['hood','tee','bot'].map(k=>[k,K[k]]).filter(x=>x[1]);
-  document.getElementById('kbsum').innerHTML=L.map(([k,q])=>{const v=vars(q);return `<div class="kbsi"><img src="${KF(q,'front')}" alt=""><b>${esc(q.name)}</b><i>${esc(q.col)} · ${eur(q.price)}</i>${v.length>1?`<div class="kvc">${v.map(x=>`<button type="button" data-id="${x.id}" style="--s:${x.sw}" aria-pressed="${x===q}" aria-label="${esc(x.col)}" title="${esc(x.col)}"></button>`).join('')}</div>`:''}<div class="ka"><button type="button" data-o="${q.id}">Size + buy →</button>${L.length>1?`<button type="button" class="x" data-x="${k}">Remove</button>`:''}</div></div>`}).join('');
-  document.getElementById('kbt').innerHTML=`<span>Kit total <small>${L.length} piece${L.length===1?'':'s'}</small></span><span>${eur(L.reduce((a,x)=>a+(x[1].price||0),0))}</span>`;}
+  for(const k in KS)if(!K[k]||KS[k].id!==K[k].id)delete KS[k];
+  document.getElementById('kbsum').innerHTML=L.map(([k,q])=>{const v=vars(q);return `<div class="kbsi"><img src="${KF(q,'front')}" alt=""><b>${esc(q.name)}</b><i>${esc(q.col)} · ${eur(q.price)}</i>${v.length>1?`<div class="kvc">${v.map(x=>`<button type="button" data-id="${x.id}" style="--s:${x.sw}" aria-pressed="${x===q}" aria-label="${esc(x.col)}" title="${esc(x.col)}"></button>`).join('')}</div>`:''}<div class="ksz">${SIZES.map(z=>`<button type="button" data-k="${k}" data-z="${z}" aria-pressed="${KS[k]&&KS[k].z===z}">${z}</button>`).join('')}</div><div class="ka"><button type="button" data-o="${q.id}">View →</button>${L.length>1?`<button type="button" class="x" data-x="${k}">Remove</button>`:''}</div></div>`}).join('');
+  const tot=eur(L.reduce((a,x)=>a+(x[1].price||0),0)),miss=L.filter(([k])=>!KS[k]).length;
+  document.getElementById('kbt').innerHTML=`<div class="kbtl"><span>Kit total <small>${L.length} piece${L.length===1?'':'s'}</small></span><span>${tot}</span></div><button type="button" class="kbuy" id="kbuy"${miss||!KIT_API?' aria-disabled="true"':''}>${!KIT_API?'Kit checkout coming soon':miss?`Pick ${miss===L.length?'your sizes':miss+' more size'+(miss>1?'s':'')}`:'Buy kit · '+tot}</button><p class="kbm" id="kbm" role="status"></p>`;}
+async function kbuy(){const L=['hood','tee','bot'].filter(k=>K[k]);if(!KIT_API||L.some(k=>!KS[k]))return;
+  const b=document.getElementById('kbuy'),m=document.getElementById('kbm');b.setAttribute('aria-disabled','true');b.textContent='Opening checkout…';m.textContent='';
+  try{const r=await fetch(KIT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:L.map(k=>({id:K[k].id,size:KS[k].z}))})});
+    const j=await r.json();if(!r.ok||!j.url)throw new Error(j.error||'Checkout failed');location.href=j.url;}
+  catch(e){m.textContent='Something went wrong, try again or DM us.';kitDraw();}}
 function kgo(id){const s=SHIRTS.find(q=>q.id===id);if(!s)return;cur=s;size=null;side='b';paint();document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed','false'));setBuy();pv.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('kbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.id){const q=SHIRTS.find(x=>x.id===b.dataset.id);if(q){K[KC(q)]=q;kitDraw();}return;}
@@ -493,7 +509,9 @@ document.getElementById('kbl').addEventListener('click',e=>{const b=e.target.clo
   kitDraw();});
 document.getElementById('kbsum').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.id){const q=SHIRTS.find(x=>x.id===b.dataset.id);if(q){K[KC(q)]=q;kitDraw();}}
+  else if(b.dataset.z){KS[b.dataset.k]={id:K[b.dataset.k].id,z:b.dataset.z};kitDraw();}
   else if(b.dataset.x){K[b.dataset.x]=null;kitDraw();}else if(b.dataset.o)kgo(b.dataset.o);});
+document.getElementById('kbt').addEventListener('click',e=>{if(e.target.closest('#kbuy'))kbuy();});
 document.getElementById('kbc').addEventListener('click',e=>{const g=e.target.closest('[data-v]');if(g){KV=g.dataset.v;kitDraw();return;}const el=e.target.closest('.kp');if(el&&!el.dataset.gone)kgo(el.dataset.id);});
 document.getElementById('kbc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('kp'))kgo(e.target.dataset.id);});
 function open(id){const s=SHIRTS.find(q=>q.id===id);if(!s)return;cur=s;size=null;last=document.activeElement;side='b';paint();
@@ -504,7 +522,7 @@ document.getElementById('psz').addEventListener('click',e=>{const b=e.target.clo
   document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed',x===b));setBuy();});
 document.getElementById('px').addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!document.getElementById('lbx').classList.contains('on'))close();});
-const route=()=>{const h=location.hash.slice(1);if(SHIRTS.some(s=>s.id===h))open(h);else if(cur)close();};
+const route=()=>{const h=location.hash.slice(1);if(h==='kit'){open('ch-navy');setTimeout(()=>document.querySelector('.pv .more').scrollIntoView({behavior:'smooth'}),350);return;}if(SHIRTS.some(s=>s.id===h))open(h);else if(cur)close();};
 addEventListener('hashchange',route);route();
 }
 // security-camera wall: every cam cuts to another photo on its own random clock, with a burst of static; tap a feed for the big view
@@ -625,6 +643,8 @@ header nav a{padding:14px 0}
 .rw h2{font-weight:900;line-height:.86;font-size:min(10vw,150px);white-space:nowrap;padding-left:0}
 .rw p{margin:clamp(12px,1.4vw,22px) 0 0;text-align:left;white-space:nowrap;overflow:visible;font:500 13px/1 var(--f-disp);font-stretch:125%;text-transform:uppercase;color:var(--t-ink)}
 .rw p span{display:inline-block}
+.rw .kbb{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(14px,1.6vw,24px);padding:12px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
+.rw .kbb:hover{background:transparent;color:var(--ink)}
 
 /* product cards: name → line → meta */
 .one span{margin-top:20px;font:var(--t-lab);letter-spacing:var(--t-trk);text-transform:uppercase;color:var(--t-meta)}
