@@ -427,7 +427,7 @@ legend{padding:0 4px;font-weight:700}
 #kbc.drag{cursor:grabbing}
 .kbh{position:absolute;left:50%;top:14px;translate:-50% 0;z-index:9;font:500 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#4a5560;background:#f6f6f3;border:1px solid #9aa3ad;padding:5px 8px;white-space:nowrap;transition:opacity .4s}
 #kbc.seen .kbh{opacity:0}
-#kbc.turn .kp img{animation:kturn .34s cubic-bezier(.5,0,.5,1)}
+#kbc.turn .kp img,#kcv.turn .kp img{animation:kturn .34s cubic-bezier(.5,0,.5,1)}
 @keyframes kturn{50%{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){#kbc.turn .kp img{animation:none}}
 /* category tabs above the strip */
@@ -648,9 +648,10 @@ addEventListener('keydown',e=>{if(e.key!=='Escape'||document.getElementById('lbx
 const route=()=>{const h=location.hash.slice(1);if(h==='kit'){openKit();return;}if(SHIRTS.some(s=>s.id===h))open(h);else{if(cur)close();if(kpg.classList.contains('on'))closeKit();}};
 // home card: the same drawing, cycling through a few looks
 {const c=document.getElementById('kcv'),lab=document.getElementById('kcl'),by=id=>SHIRTS.find(q=>q.id===id)||null;
- const LOOKS=[['ch-navy',null,'cp-navy'],['wfbh-apricot','wfb-red','cp-green'],['ch-rose',null,'cp-rose'],[null,'rash-olive','cp-navy'],['post-session','box-white','cp-purple'],['ch-green',null,'cp-green']].map(([h,t,b])=>({hood:by(h),tee:by(t),bot:by(b)}));
- let i=0;const show=()=>{const L=LOOKS[i];kdraw(c,L,'front');lab.textContent='Look '+String(i+1).padStart(2,'0')+' · '+['hood','tee','bot'].filter(k=>L[k]).length+' pieces';};
- show();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=null;const run=()=>{t=setInterval(()=>{if(document.hidden)return;i=(i+1)%LOOKS.length;show();},2600);};
+ const LOOKS=[['ch-navy',null,'cg-black'],['wfbh-coffee','box-white','wp-apricot'],[null,'wijkifornia','cg-khaki'],['wfbh-apricot',null,'wp-coffee'],['post-session','werf-box','cg-black'],['ch-rose',null,'cp-rose'],[null,'qd-mauve','wp-coffee'],['wfbh-lilac','wfb-purple','wp-apricot'],[null,'rash-olive','cg-khaki'],['ch-green',null,'cp-green'],[null,'jsi-bone','wp-coffee'],['ch-navy',null,'cp-navy']].map(([h,t,b])=>({hood:by(h),tee:by(t),bot:by(b)}));
+ let i=0,v='front';const show=()=>{const L=LOOKS[i];kdraw(c,L,v);lab.textContent='Look '+String(i+1).padStart(2,'0')+' · '+['hood','tee','bot'].filter(k=>L[k]).length+' pieces · '+v;};
+ const step=()=>{if(v==='front'){c.classList.add('turn');setTimeout(()=>{v='back';show();},170);setTimeout(()=>c.classList.remove('turn'),360);}else{v='front';i=(i+1)%LOOKS.length;show();}}; // each look: front, turns to the back, then the next look
+ show();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=null;const run=()=>{t=setInterval(()=>{if(document.hidden)return;step();},1800);};
    new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!t)run();}else{clearInterval(t);t=null;}})).observe(c);}}
 addEventListener('hashchange',route);route();
 }
