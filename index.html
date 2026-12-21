@@ -135,10 +135,8 @@ header{transition:background .35s,color .35s,border-color .35s}header.dark{backg
 <a class="kcard" href="#kit" id="kcard">
   <div class="kbc kcv" id="kcv" aria-hidden="true"><span class="kbtb">WĒRF · KIT-01 · SCALE 1:20</span><span class="kcl" id="kcl"></span></div>
   <div class="kct">
-    <span class="kck">Kit builder</span>
     <h3>Build your kit</h3>
     <p>Put your own look together: mix tees, tops, bottoms and rashguards, pick a colour and a size for each piece, then check out once.</p>
-    <ul><li>Tees · Tops · Bottoms · Rashguards</li><li>One checkout for the whole kit</li><li>Free shipping from €150</li></ul>
     <span class="kcb">Start building <span aria-hidden="true">→</span></span>
   </div>
 </a>
@@ -405,16 +403,16 @@ legend{padding:0 4px;font-weight:700}
 .kcard .kcv .kp{cursor:inherit}
 .kcl{position:absolute;left:10px;bottom:10px;z-index:9;font:500 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#4a5560;background:#f6f6f3;border:1px solid #9aa3ad;padding:5px 8px}
 .kcl:empty{display:none}
-.kct{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:clamp(24px,4vw,52px);text-align:left}
+.kct{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:clamp(24px,4vw,52px);text-align:center}
 .kck{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#54524c}
 .kct h3{margin:0;font:900 clamp(34px,5vw,64px)/.9 var(--f-disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase}
 .kct p{margin:0;max-width:38ch;font:400 16px/1.55 var(--f-text);color:#3a3934}
 .kct ul{margin:0;padding:0;list-style:none;border-top:1px solid #cfcdc6;font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
 .kct li{padding:10px 0;border-bottom:1px solid #cfcdc6}
 .kct li::before{content:"+ ";color:#2b6cff}
-.kcb{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;background:var(--t-ink,#141413);color:#fff;font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+.kcb{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;background:var(--t-ink,#141413);color:#fff;font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
 .kcard:hover .kcb{background:#2b6cff}
-@media(max-width:760px){.kcard{grid-template-columns:1fr}.kcard .kcv{min-height:340px;border-right:0;border-bottom:1px solid var(--t-ink,#141413)}.kct{gap:14px;padding:22px 18px 24px}.kcb{align-self:stretch;justify-content:center}}
+@media(max-width:760px){.kcard{grid-template-columns:1fr}.kcard .kcv{min-height:340px;border-right:0;border-bottom:1px solid var(--t-ink,#141413)}.kct{gap:14px;padding:22px 18px 24px}.kcb{align-self:stretch;justify-content:center}.kct p{margin:0 auto}}
 
 /* kit page: its own screen, same paper as the product sheet */
 .kpg{z-index:10}
