@@ -316,16 +316,21 @@ legend{padding:0 4px;font-weight:700}
 .kbs{margin:-2px 0 14px;font:12px/1.5 var(--f-mono);color:var(--dim)}
 .kb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:1px solid var(--ink);background:#fbfbf9}
 @media(max-width:760px){.kb{grid-template-columns:1fr}}
-.kbc{position:relative;aspect-ratio:4/5;overflow:hidden;transition:background-color .5s}
-.kbc .kp{position:absolute;cursor:pointer;filter:drop-shadow(0 10px 12px rgba(0,0,0,.26));transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.kbc{position:relative;aspect-ratio:4/5;overflow:hidden;background-color:#f6f6f3;
+  background-image:linear-gradient(#cfd2d6 1px,transparent 1px),linear-gradient(90deg,#cfd2d6 1px,transparent 1px),linear-gradient(#e6e7e9 1px,transparent 1px),linear-gradient(90deg,#e6e7e9 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:-1px -1px}
+.kbc::before,.kbc::after{content:"";position:absolute;pointer-events:none;border:0 dashed #9aa3ad}
+.kbc::before{left:50%;top:0;bottom:0;border-left-width:1px;opacity:.55}
+.kbc::after{inset:10px;border:1px solid #9aa3ad;opacity:.6}
+.kbtb{position:absolute;right:10px;bottom:10px;z-index:9;font:500 10px var(--f-mono);letter-spacing:.08em;color:#4a5560;background:#f6f6f3;border:1px solid #9aa3ad;padding:5px 8px}
+.kbc .kp{position:absolute;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2));transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .kbc .kp:hover{filter:drop-shadow(0 14px 16px rgba(0,0,0,.34))}
 .kbc .kp img{display:block;height:100%;width:auto;pointer-events:none;user-select:none}
-.kbc .kp .cr{display:none}
-.kbc .kp.fold img{clip-path:inset(0 16% var(--f) 16%)}
-.kbc .kp.fold .cr{display:block;position:absolute;inset:0;clip-path:inset(calc(100% - var(--f) - 1.6%) 16% var(--f) 16%);filter:brightness(.8)}
+.kbc .kp.under img{clip-path:inset(60% 0 0 0)}
 .kbg{position:absolute;left:10px;bottom:10px;z-index:9;display:flex;gap:6px}
-.kbg button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--s);cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.kbg button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.kbg{gap:0;left:10px;bottom:10px}
+.kbg button{padding:6px 12px;background:#f6f6f3;border:1px solid var(--ink);margin-left:-1px;font:500 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.kbg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .kb{align-items:stretch}
 .kbr{border-left:1px solid var(--ink);display:flex;flex-direction:column;min-width:0}
 @media(max-width:760px){.kbr{border-left:0;border-top:1px solid var(--ink)}}
@@ -373,8 +378,8 @@ legend{padding:0 4px;font-weight:700}
     </div>
     <div class="ksb"><span class="inn" id="pst">Ready</span><span class="inn">Secure checkout with Stripe</span></div>
   </div>
-  <section class="more" aria-labelledby="mh"><h3 id="mh">Build your kit</h3><p class="kbs">Tap the pieces to put the look together. Tap a piece in the picture to open it.</p>
-   <div class="kb"><div class="kbc" id="kbc"><div class="kbg" id="kbg" role="group" aria-label="Background"></div></div><div class="kbr"><h4>Your kit</h4><div id="kbsum"></div><div class="kbt" id="kbt"></div></div></div>
+  <section class="more" aria-labelledby="mh"><h3 id="mh">Build your kit</h3><p class="kbs">Tap the pieces below to put the look together. Tap a piece in the drawing to open it.</p>
+   <div class="kb"><div class="kbc" id="kbc"><div class="kbg" id="kbg" role="group" aria-label="View"></div><span class="kbtb" aria-hidden="true">WĒRF · KIT-01 · SCALE 1:20</span></div><div class="kbr"><h4>Your kit</h4><div id="kbsum"></div><div class="kbt" id="kbt"></div></div></div>
    <div class="kbo" id="kbl" role="group" aria-label="Add pieces"></div>
    <div class="mrow" id="pmore" hidden></div></section>
   <div class="ktask out" aria-hidden="true"><span class="st out">W</span><span class="cur inn" id="ptk"></span><span class="clk inn" id="pclk"></span></div>
@@ -450,9 +455,9 @@ document.getElementById('pset').addEventListener('click',e=>{const b=e.target.cl
 document.getElementById('pmore').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s)return;cur=s;size=null;side='b';paint();document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed','false'));setBuy();pv.scrollTo({top:0,behavior:'smooth'});});
 document.getElementById('pcol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s||s===cur)return;cur=s;paint();setBuy();});
 const KC=q=>/hoodie/.test(q.d)?'hood':q.d==='crest-pants'?'bot':'tee';
-let K={tee:null,hood:null,bot:null},KBG=0;
-const KBGS=[['Concrete','#cfccc6'],['Blue','#2f5fb3'],['Mustard','#c99a3c'],['Mint','#cfe6bd']];
-function kitInit(s){K={tee:null,hood:null,bot:null};K[KC(s)]=s;
+let K={tee:null,hood:null,bot:null},KV='front';
+const KF=(q,v)=>`cut/${q.img}-${(q.flip||['back','front'])[0]===v?'b':'f'}.webp`; // file for front or back
+function kitInit(s){K={tee:null,hood:null,bot:null};KV='front';K[KC(s)]=s;
   const m=s.set&&SHIRTS.find(q=>q.set===s.set&&q.d!==s.d&&q.col===s.col);
   if(m)K[KC(m)]=m;else if(KC(s)!=='bot')K.bot=SHIRTS.find(q=>q.id==='cp-navy')||null;else K.tee=SHIRTS.find(q=>q.d==='box')||null;}
 function kit(s){if(!Object.values(K).some(q=>q&&q.id===s.id))kitInit(s);kitDraw();}
@@ -460,23 +465,24 @@ function kit(s){if(!Object.values(K).some(q=>q&&q.id===s.id))kitInit(s);kitDraw(
 const KL=q=>q.d==='crest-pants'?102:q.d==='crest-hoodie'?84:/hoodie/.test(q.d)?90:/rash/.test(q.d)?78:72;
 function kpos(){const P={},t=K.tee,h=K.hood,b=K.bot,top=h||t,OV=8;
   const T=(top?KL(top):0)+(b?KL(b):0)-(top&&b?OV:0),u=88/184,y0=(100-T*u)/2; // fixed scale: u = % of canvas height per cm, same for every look
-  if(top){const ty=y0;P[h?'hood':'tee']={x:50,y:ty,h:KL(top)*u,r:0,z:2};
-    if(t&&h)P.tee={x:56,y:ty+28*u,h:KL(t)*u,r:3,z:3,fold:.72};}
+  if(top){const ty=y0;P[h?'hood':'tee']={x:50,y:ty,h:KL(top)*u,r:0,z:3};
+    if(t&&h)P.tee={x:50,y:ty+(KL(h)+6-KL(t))*u,h:KL(t)*u,r:0,z:2,under:1};} // tee under the hoodie, only the hem peeks out
   if(b)P.bot={x:50,y:top?y0+(KL(top)-OV)*u:y0,h:KL(b)*u,r:0,z:1};return P;}
-function kitDraw(){const c=document.getElementById('kbc');c.style.backgroundColor=KBGS[KBG][1];const P=kpos();
-  document.getElementById('kbg').innerHTML=KBGS.map((g,i)=>`<button type="button" data-g="${i}" style="--s:${g[1]}" aria-pressed="${i===KBG}" aria-label="${g[0]} background" title="${g[0]}"></button>`).join('');
+function kitDraw(){const c=document.getElementById('kbc');const P=kpos();
+  document.getElementById('kbg').innerHTML=['front','back'].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===KV}">${v}</button>`).join('');
   c.querySelectorAll('.kp').forEach(el=>{const q=K[el.dataset.k];if(!q||q.id!==el.dataset.id){if(el.dataset.gone)return;el.dataset.gone=1;el.style.opacity=0;el.style.left='120%';setTimeout(()=>el.remove(),450);}});
   for(const k in P){const q=K[k],p=P[k],tr=`translateX(-50%) rotate(${p.r}deg)`;let el=c.querySelector(`.kp[data-k="${k}"]:not([data-gone])`);
     if(!el){el=document.createElement('div');el.className='kp';el.dataset.k=k;el.dataset.id=q.id;el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',q.name+', '+q.col);
-      el.innerHTML=`<img src="cut/${q.img}-b.webp" alt="" draggable="false"><img class="cr" src="cut/${q.img}-b.webp" alt="" draggable="false">`;
+      el.innerHTML=`<img alt="" draggable="false">`;
       el.style.cssText=`left:120%;top:${p.y}%;height:${p.h}%;z-index:${p.z};opacity:0;transform:${tr} rotate(14deg)`;c.appendChild(el);el.getBoundingClientRect();}
-    const f=p.fold||1;el.classList.toggle('fold',f<1);el.style.setProperty('--f',((1-f)*100)+'%');
+    el.classList.toggle('under',!!p.under);
+    const im=el.querySelector('img'),fs=KF(q,KV);if(im.getAttribute('src')!==fs)im.src=fs;
     Object.assign(el.style,{left:p.x+'%',top:p.y+'%',height:p.h+'%',zIndex:p.z,opacity:1,transform:tr});}
   const D=SHIRTS.filter((q,i,a)=>a.findIndex(x=>x.d===q.d)===i).sort((x,y)=>({tee:0,hood:1,bot:2})[KC(x)]-({tee:0,hood:1,bot:2})[KC(y)]);
   document.getElementById('kbl').innerHTML=D.map(q=>{const on=K[KC(q)]&&K[KC(q)].d===q.d,sel=on?K[KC(q)]:q;
-    return `<button type="button" class="kbi${on?' on':''}" data-d="${q.d}" aria-pressed="${on}"><img src="cut/${sel.img}-b.webp" alt="" loading="lazy"><b>${esc(q.name)}</b><i>${eur(q.price)}</i><em aria-hidden="true">${on?'✓':'+'}</em></button>`}).join('');
+    return `<button type="button" class="kbi${on?' on':''}" data-d="${q.d}" aria-pressed="${on}"><img src="${KF(sel,'front')}" alt="" loading="lazy"><b>${esc(q.name)}</b><i>${eur(q.price)}</i><em aria-hidden="true">${on?'✓':'+'}</em></button>`}).join('');
   const L=['hood','tee','bot'].map(k=>[k,K[k]]).filter(x=>x[1]);
-  document.getElementById('kbsum').innerHTML=L.map(([k,q])=>{const v=vars(q);return `<div class="kbsi"><img src="cut/${q.img}-b.webp" alt=""><b>${esc(q.name)}</b><i>${esc(q.col)} · ${eur(q.price)}</i>${v.length>1?`<div class="kvc">${v.map(x=>`<button type="button" data-id="${x.id}" style="--s:${x.sw}" aria-pressed="${x===q}" aria-label="${esc(x.col)}" title="${esc(x.col)}"></button>`).join('')}</div>`:''}<div class="ka"><button type="button" data-o="${q.id}">Size + buy →</button>${L.length>1?`<button type="button" class="x" data-x="${k}">Remove</button>`:''}</div></div>`}).join('');
+  document.getElementById('kbsum').innerHTML=L.map(([k,q])=>{const v=vars(q);return `<div class="kbsi"><img src="${KF(q,'front')}" alt=""><b>${esc(q.name)}</b><i>${esc(q.col)} · ${eur(q.price)}</i>${v.length>1?`<div class="kvc">${v.map(x=>`<button type="button" data-id="${x.id}" style="--s:${x.sw}" aria-pressed="${x===q}" aria-label="${esc(x.col)}" title="${esc(x.col)}"></button>`).join('')}</div>`:''}<div class="ka"><button type="button" data-o="${q.id}">Size + buy →</button>${L.length>1?`<button type="button" class="x" data-x="${k}">Remove</button>`:''}</div></div>`}).join('');
   document.getElementById('kbt').innerHTML=`<span>Kit total <small>${L.length} piece${L.length===1?'':'s'}</small></span><span>${eur(L.reduce((a,x)=>a+(x[1].price||0),0))}</span>`;}
 function kgo(id){const s=SHIRTS.find(q=>q.id===id);if(!s)return;cur=s;size=null;side='b';paint();document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed','false'));setBuy();pv.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('kbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -488,7 +494,7 @@ document.getElementById('kbl').addEventListener('click',e=>{const b=e.target.clo
 document.getElementById('kbsum').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.id){const q=SHIRTS.find(x=>x.id===b.dataset.id);if(q){K[KC(q)]=q;kitDraw();}}
   else if(b.dataset.x){K[b.dataset.x]=null;kitDraw();}else if(b.dataset.o)kgo(b.dataset.o);});
-document.getElementById('kbc').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){KBG=+g.dataset.g;kitDraw();return;}const el=e.target.closest('.kp');if(el&&!el.dataset.gone)kgo(el.dataset.id);});
+document.getElementById('kbc').addEventListener('click',e=>{const g=e.target.closest('[data-v]');if(g){KV=g.dataset.v;kitDraw();return;}const el=e.target.closest('.kp');if(el&&!el.dataset.gone)kgo(el.dataset.id);});
 document.getElementById('kbc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('kp'))kgo(e.target.dataset.id);});
 function open(id){const s=SHIRTS.find(q=>q.id===id);if(!s)return;cur=s;size=null;last=document.activeElement;side='b';paint();
   document.getElementById('psz').innerHTML=SIZES.map(z=>`<button aria-pressed="false" data-z="${z}">${z}</button>`).join('');
