@@ -24,10 +24,14 @@ Clothing is print-on-demand by Tapstitch; Tito places the Tapstitch order by han
 - Do NOT use the old "luma" account links (codes containing `ew80`). The Big Cartel account is to be closed by Tito himself.
 - Ask Tito before any change on Stripe or Cloudflare. Refunds, deletions, account closing: he does them.
 
+## Shipping on single-product Payment Links
+Done 2026-12-21. Each link has one flat rate in `shipping_options`:
+`shr_1Up4oY2QQDDE7ohbaMpBofYT` (€9.95) for ids starting `ch-`, `cp-`, `wfbh-`, `post-session` (12 links);
+`shr_1Up4oY2QQDDE7ohb0v1WpTmq` (€5.95) for all the others — tees, rashguards (16 links).
+A new Payment Link needs the right rate set too. No free-shipping threshold here (that is only in the kit worker).
+
 ## Open tasks
-1. Shipping on the single-product Payment Links (now free). Two rates exist: `shr_1Up4oY2QQDDE7ohb0v1WpTmq` (€5.95) and `shr_1Up4oY2QQDDE7ohbaMpBofYT` (€9.95), currently ARCHIVED — Tito must unarchive them in the Dashboard (Product catalog → Shipping rates → Archived). Then set `shipping_options` on each link:
-   €9.95 for ids starting `ch-`, `cp-`, `wfbh-`, `post-session`; €5.95 for all the others (tees, rashguards).
-2. Optional: Stripe products for wfb-gray/navy/khaki have no image.
+1. Optional: Stripe products for wfb-gray/navy/khaki have no image.
 
 ## Other copies
 - claude.ai artifact 7fa87423-2fcd-48ac-ad0d-37fc5f4bd8cb ("WĒRF shop") differs from this repo: it has the Werfboarding Tee in 4 washed colours (wfb-purple/gray/navy/khaki) and a `LINKS` map after SHIRTS. If you keep working only here, this repo is the source of truth.
