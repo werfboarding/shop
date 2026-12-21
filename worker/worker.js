@@ -1,6 +1,7 @@
 // WĒRF kit checkout: turns a kit (pieces + sizes) into one Stripe Checkout and returns its URL.
 // Deploy on Cloudflare Workers. Secret needed: STRIPE_SECRET_KEY (set it in Cloudflare, never in this file).
-// Optional vars: SHIPPING_RATE (a Stripe shipping rate id, shr_...), ALLOWED_ORIGINS (comma list).
+// Optional var: ALLOWED_ORIGINS (comma list).
+// Shipping: free from EUR 150; else EUR 5.95 (tees/rash) or 9.95 (if a hoodie or pants is in) + EUR 4 per extra piece.
 // Prices live HERE, not in the browser, so nobody can change what they pay. Keep in sync with SHIRTS in index.html
 // (run: python3 worker/sync.py).
 
@@ -51,7 +52,20 @@ export default {
     f.set('phone_number_collection[enabled]', 'true');
     f.set('automatic_tax[enabled]', 'true'); // same as the shop's Payment Links; prices include VAT
     COUNTRIES.forEach((c, i) => f.set(`shipping_address_collection[allowed_countries][${i}]`, c));
-    if (env.SHIPPING_RATE) f.set('shipping_options[0][shipping_rate]', env.SHIPPING_RATE);
+    const sub = items.reduce((t, i) => t + CATALOG[i.id].price, 0);
+    const heavy = items.some(i => /^(ch-|cp-|wfbh-|post-session)/.test(i.id));
+    const ship = sub >= 150 ? 0 : (heavy ? 995 : 595) + 400 * (items.length - 1);
+    const sr = 'shipping_options[0][shipping_rate_data]';
+    f.set(sr + '[type]', 'fixed_amount');
+    f.set(sr + '[display_name]', ship ? 'Standard shipping' : 'Free shipping');
+    f.set(sr + '[fixed_amount][amount]', String(ship));
+    f.set(sr + '[fixed_amount][currency]', 'eur');
+    f.set(sr + '[tax_behavior]', 'inclusive');
+    f.set(sr + '[tax_code]', 'txcd_92010001');
+    f.set(sr + '[delivery_estimate][minimum][unit]', 'business_day');
+    f.set(sr + '[delivery_estimate][minimum][value]', '10');
+    f.set(sr + '[delivery_estimate][maximum][unit]', 'business_day');
+    f.set(sr + '[delivery_estimate][maximum][value]', '18');
     items.forEach((it, i) => {
       const p = CATALOG[it.id];
       f.set(`line_items[${i}][quantity]`, '1');
