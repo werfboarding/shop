@@ -316,8 +316,7 @@ legend{padding:0 4px;font-weight:700}
 .kbs{margin:-2px 0 14px;font:12px/1.5 var(--f-mono);color:var(--dim)}
 .kb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:1px solid var(--ink);background:#fbfbf9}
 @media(max-width:760px){.kb{grid-template-columns:1fr}}
-.kb{align-items:start}
-.kbc{position:sticky;top:0;aspect-ratio:4/5;overflow:hidden;transition:background-color .5s}
+.kbc{position:relative;aspect-ratio:4/5;overflow:hidden;transition:background-color .5s}
 .kbc .kp{position:absolute;cursor:pointer;filter:drop-shadow(0 10px 12px rgba(0,0,0,.26));transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .kbc .kp:hover{filter:drop-shadow(0 14px 16px rgba(0,0,0,.34))}
 .kbc .kp img{display:block;height:100%;width:auto;pointer-events:none;user-select:none}
@@ -327,29 +326,32 @@ legend{padding:0 4px;font-weight:700}
 .kbg{position:absolute;left:10px;bottom:10px;z-index:9;display:flex;gap:6px}
 .kbg button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--s);cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .kbg button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
-.kbr{border-left:1px solid var(--ink);display:flex;flex-direction:column}
+.kb{align-items:stretch}
+.kbr{border-left:1px solid var(--ink);display:flex;flex-direction:column;min-width:0}
 @media(max-width:760px){.kbr{border-left:0;border-top:1px solid var(--ink)}}
-.kbr h4{margin:0;padding:10px 14px 6px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.kbi{border-bottom:1px dashed #c9c7c0}
-.kbi>button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
-.kbi>button:hover{background:#fff}
-.kbi img{width:52px;height:52px;object-fit:contain;flex:none}
-.kbi span{flex:1;display:flex;flex-direction:column;gap:2px}.kbi b{font:600 14px var(--f-disp)}.kbi i{font:500 11px var(--f-mono);font-style:normal;letter-spacing:.04em;color:var(--dim)}
-.kbi em{flex:none;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--ink);font:600 15px/1 var(--f-mono);font-style:normal}
-.kbi.on em{background:var(--ink);color:#fff}
-.kbi .kv{display:flex;gap:7px;padding:0 14px 10px 78px}
-.kbi .kv button{width:18px;height:18px;border-radius:50%;border:1px solid #c9c7c0;background:var(--s);cursor:pointer;padding:0}
-.kbi .kv button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
-.kbt{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding:14px;border-top:1px solid var(--ink);font:700 16px var(--f-disp)}
+.kbr h4{margin:0;padding:14px 16px 8px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+#kbsum{flex:1;display:flex;flex-direction:column}
+.kbsi{flex:1 1 0;max-height:210px;display:grid;grid-template-columns:96px 1fr auto;gap:6px 14px;align-content:center;align-items:center;padding:12px 16px;border-top:1px dashed #c9c7c0}
+.kbsi img{grid-row:span 3;width:96px;height:96px;object-fit:contain}
+@media(max-width:760px){.kbsi{grid-template-columns:64px 1fr auto}.kbsi img{width:64px;height:64px}}
+.kbsi b{font:600 15px/1.2 var(--f-disp)}.kbsi i{font:500 11px var(--f-mono);font-style:normal;letter-spacing:.04em;color:var(--dim)}
+.kbsi .kvc{display:flex;gap:7px;grid-column:2}
+.kbsi .kvc button{width:18px;height:18px;border-radius:50%;border:1px solid #c9c7c0;background:var(--s);cursor:pointer;padding:0}
+.kbsi .kvc button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.kbsi .ka{grid-column:3;grid-row:1/span 3;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.kbsi .ka button{background:none;border:1px solid var(--ink);padding:5px 9px;font:500 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.kbsi .ka button.x{border-color:#c9c7c0;color:var(--dim)}
+.kbsi .ka button:hover{background:var(--ink);color:#fff}
+.kbt{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding:16px;border-top:1px solid var(--ink);font:700 18px var(--f-disp)}
 .kbt small{font:11px var(--f-mono);color:var(--dim);font-weight:400}
-@media(max-width:760px){.kbc{position:relative}
- #kbl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
- #kbl h4{display:none}
- .kbi{flex:0 0 112px;scroll-snap-align:start;border-bottom:0;border-right:1px dashed #c9c7c0;position:relative}
- .kbi>button{flex-direction:column;gap:6px;padding:10px 8px 8px;text-align:center}
- .kbi img{width:76px;height:76px}.kbi b{font-size:12px;line-height:1.2}.kbi i{font-size:10px}
- .kbi em{position:absolute;top:6px;right:6px;width:22px;height:22px;font-size:13px;background:#fbfbf9}
- .kbi .kv{padding:0 8px 10px;justify-content:center;flex-wrap:wrap}}
+.kbo{display:flex;overflow-x:auto;border:1px solid var(--ink);border-top:0;background:#fbfbf9;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.kbi{flex:0 0 132px;scroll-snap-align:start;border-right:1px dashed #c9c7c0;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;background:none;border-top:0;border-bottom:0;border-left:0;cursor:pointer;text-align:center;font:inherit;color:var(--ink)}
+.kbi:hover{background:#fff}
+.kbi img{width:84px;height:84px;object-fit:contain}
+.kbi b{font:600 12px/1.2 var(--f-disp)}.kbi i{font:500 10px var(--f-mono);font-style:normal;letter-spacing:.04em;color:var(--dim)}
+.kbi em{position:absolute;top:7px;right:7px;width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--ink);font:600 13px/1 var(--f-mono);font-style:normal;background:#fbfbf9}
+.kbi.on{background:#fff}.kbi.on em{background:var(--ink);color:#fff}
+@media(max-width:760px){.kbc{position:relative}.kbi{flex-basis:112px}.kbi img{width:72px;height:72px}}
 .pv .mrow b{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:760px){.pv .kbody{grid-template-columns:1fr}.pv .shot{border-right:0;border-bottom:1px solid var(--ink)}.pv .ktb .tt{font-size:10px}}
 </style>
@@ -372,7 +374,8 @@ legend{padding:0 4px;font-weight:700}
     <div class="ksb"><span class="inn" id="pst">Ready</span><span class="inn">Secure checkout with Stripe</span></div>
   </div>
   <section class="more" aria-labelledby="mh"><h3 id="mh">Build your kit</h3><p class="kbs">Tap the pieces to put the look together. Tap a piece in the picture to open it.</p>
-   <div class="kb"><div class="kbc" id="kbc"><div class="kbg" id="kbg" role="group" aria-label="Background"></div></div><div class="kbr"><div id="kbl"></div><div class="kbt" id="kbt"></div></div></div>
+   <div class="kb"><div class="kbc" id="kbc"><div class="kbg" id="kbg" role="group" aria-label="Background"></div></div><div class="kbr"><h4>Your kit</h4><div id="kbsum"></div><div class="kbt" id="kbt"></div></div></div>
+   <div class="kbo" id="kbl" role="group" aria-label="Add pieces"></div>
    <div class="mrow" id="pmore" hidden></div></section>
   <div class="ktask out" aria-hidden="true"><span class="st out">W</span><span class="cur inn" id="ptk"></span><span class="clk inn" id="pclk"></span></div>
 </div>
@@ -469,11 +472,12 @@ function kitDraw(){const c=document.getElementById('kbc');c.style.backgroundColo
       el.style.cssText=`left:120%;top:${p.y}%;height:${p.h}%;z-index:${p.z};opacity:0;transform:${tr} rotate(14deg)`;c.appendChild(el);el.getBoundingClientRect();}
     const f=p.fold||1;el.classList.toggle('fold',f<1);el.style.setProperty('--f',((1-f)*100)+'%');
     Object.assign(el.style,{left:p.x+'%',top:p.y+'%',height:p.h+'%',zIndex:p.z,opacity:1,transform:tr});}
-  const G=[['Tops',q=>KC(q)==='tee'],['Hoodies',q=>KC(q)==='hood'],['Bottoms',q=>KC(q)==='bot']];
-  const D=SHIRTS.filter((q,i,a)=>a.findIndex(x=>x.d===q.d)===i);
-  document.getElementById('kbl').innerHTML=G.map(([g,f])=>`<h4>${g}</h4>`+D.filter(f).map(q=>{const on=K[KC(q)]&&K[KC(q)].d===q.d,sel=on?K[KC(q)]:q,v=vars(q);
-    return `<div class="kbi${on?' on':''}"><button type="button" data-d="${q.d}" aria-pressed="${on}"><img src="cut/${sel.img}-b.webp" alt="" loading="lazy"><span><b>${esc(q.name)}</b><i>${on?esc(sel.col)+' · ':''}${eur(q.price)}</i></span><em aria-hidden="true">${on?'✓':'+'}</em></button>${on&&v.length>1?`<div class="kv">${v.map(x=>`<button type="button" data-id="${x.id}" style="--s:${x.sw}" aria-pressed="${x===sel}" aria-label="${esc(x.col)}" title="${esc(x.col)}"></button>`).join('')}</div>`:''}</div>`}).join('')).join('');
-  const L=Object.values(K).filter(Boolean);document.getElementById('kbt').innerHTML=`<span>Kit total <small>${L.length} piece${L.length===1?'':'s'}</small></span><span>${eur(L.reduce((a,q)=>a+(q.price||0),0))}</span>`;}
+  const D=SHIRTS.filter((q,i,a)=>a.findIndex(x=>x.d===q.d)===i).sort((x,y)=>({tee:0,hood:1,bot:2})[KC(x)]-({tee:0,hood:1,bot:2})[KC(y)]);
+  document.getElementById('kbl').innerHTML=D.map(q=>{const on=K[KC(q)]&&K[KC(q)].d===q.d,sel=on?K[KC(q)]:q;
+    return `<button type="button" class="kbi${on?' on':''}" data-d="${q.d}" aria-pressed="${on}"><img src="cut/${sel.img}-b.webp" alt="" loading="lazy"><b>${esc(q.name)}</b><i>${eur(q.price)}</i><em aria-hidden="true">${on?'✓':'+'}</em></button>`}).join('');
+  const L=['hood','tee','bot'].map(k=>[k,K[k]]).filter(x=>x[1]);
+  document.getElementById('kbsum').innerHTML=L.map(([k,q])=>{const v=vars(q);return `<div class="kbsi"><img src="cut/${q.img}-b.webp" alt=""><b>${esc(q.name)}</b><i>${esc(q.col)} · ${eur(q.price)}</i>${v.length>1?`<div class="kvc">${v.map(x=>`<button type="button" data-id="${x.id}" style="--s:${x.sw}" aria-pressed="${x===q}" aria-label="${esc(x.col)}" title="${esc(x.col)}"></button>`).join('')}</div>`:''}<div class="ka"><button type="button" data-o="${q.id}">Size + buy →</button>${L.length>1?`<button type="button" class="x" data-x="${k}">Remove</button>`:''}</div></div>`}).join('');
+  document.getElementById('kbt').innerHTML=`<span>Kit total <small>${L.length} piece${L.length===1?'':'s'}</small></span><span>${eur(L.reduce((a,x)=>a+(x[1].price||0),0))}</span>`;}
 function kgo(id){const s=SHIRTS.find(q=>q.id===id);if(!s)return;cur=s;size=null;side='b';paint();document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed','false'));setBuy();pv.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('kbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.id){const q=SHIRTS.find(x=>x.id===b.dataset.id);if(q){K[KC(q)]=q;kitDraw();}return;}
@@ -481,6 +485,9 @@ document.getElementById('kbl').addEventListener('click',e=>{const b=e.target.clo
   if(K[k]&&K[k].d===d){if(Object.values(K).filter(Boolean).length>1)K[k]=null;}
   else{const cols=Object.values(K).filter(Boolean).map(x=>x.col);K[k]=vars(q0).find(x=>cols.includes(x.col))||q0;}
   kitDraw();});
+document.getElementById('kbsum').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.id){const q=SHIRTS.find(x=>x.id===b.dataset.id);if(q){K[KC(q)]=q;kitDraw();}}
+  else if(b.dataset.x){K[b.dataset.x]=null;kitDraw();}else if(b.dataset.o)kgo(b.dataset.o);});
 document.getElementById('kbc').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){KBG=+g.dataset.g;kitDraw();return;}const el=e.target.closest('.kp');if(el&&!el.dataset.gone)kgo(el.dataset.id);});
 document.getElementById('kbc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('kp'))kgo(e.target.dataset.id);});
 function open(id){const s=SHIRTS.find(q=>q.id===id);if(!s)return;cur=s;size=null;last=document.activeElement;side='b';paint();
