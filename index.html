@@ -318,8 +318,12 @@ legend{padding:0 4px;font-weight:700}
 @media(max-width:760px){.kb{grid-template-columns:1fr}}
 .kb{align-items:start}
 .kbc{position:sticky;top:0;aspect-ratio:4/5;overflow:hidden;transition:background-color .5s}
-.kbc img{position:absolute;height:auto;cursor:pointer;filter:drop-shadow(0 12px 14px rgba(0,0,0,.28));transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
-.kbc img:hover{filter:drop-shadow(0 16px 18px rgba(0,0,0,.36))}
+.kbc .kp{position:absolute;cursor:pointer;filter:drop-shadow(0 10px 12px rgba(0,0,0,.26));transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.kbc .kp:hover{filter:drop-shadow(0 14px 16px rgba(0,0,0,.34))}
+.kbc .kp img{display:block;height:100%;width:auto;pointer-events:none;user-select:none}
+.kbc .kp .cr{display:none}
+.kbc .kp.fold img{clip-path:inset(0 16% var(--f) 16%)}
+.kbc .kp.fold .cr{display:block;position:absolute;inset:0;clip-path:inset(calc(100% - var(--f) - 1.6%) 16% var(--f) 16%);filter:brightness(.8)}
 .kbg{position:absolute;left:10px;bottom:10px;z-index:9;display:flex;gap:6px}
 .kbg button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--s);cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .kbg button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
@@ -449,17 +453,22 @@ function kitInit(s){K={tee:null,hood:null,bot:null};K[KC(s)]=s;
   const m=s.set&&SHIRTS.find(q=>q.set===s.set&&q.d!==s.d&&q.col===s.col);
   if(m)K[KC(m)]=m;else if(KC(s)!=='bot')K.bot=SHIRTS.find(q=>q.id==='cp-navy')||null;else K.tee=SHIRTS.find(q=>q.d==='box')||null;}
 function kit(s){if(!Object.values(K).some(q=>q&&q.id===s.id))kitInit(s);kitDraw();}
-function kpos(){const P={},t=K.tee,h=K.hood,b=K.bot,top=t||h;
-  if(t&&h){P.hood={x:35,y:b?4:16,w:50,r:-7,z:3};P.tee={x:66,y:b?11:22,w:44,r:6,z:2};}
-  else if(top){P[t?'tee':'hood']={x:50,y:b?6:20,w:t&&/rash/.test(t.d)?44:58,r:0,z:3};}
-  if(b)P.bot={x:50,y:top?37:10,w:top?40:44,r:0,z:1};return P;}
+// real-life image height in cm (cut images are cropped tight), so every piece sits at the same scale
+const KL=q=>q.d==='crest-pants'?102:q.d==='crest-hoodie'?84:/hoodie/.test(q.d)?90:/rash/.test(q.d)?78:72;
+function kpos(){const P={},t=K.tee,h=K.hood,b=K.bot,top=h||t,OV=8;
+  const T=(top?KL(top):0)+(b?KL(b):0)-(top&&b?OV:0),u=88/184,y0=(100-T*u)/2; // fixed scale: u = % of canvas height per cm, same for every look
+  if(top){const ty=y0;P[h?'hood':'tee']={x:50,y:ty,h:KL(top)*u,r:0,z:2};
+    if(t&&h)P.tee={x:56,y:ty+28*u,h:KL(t)*u,r:3,z:3,fold:.72};}
+  if(b)P.bot={x:50,y:top?y0+(KL(top)-OV)*u:y0,h:KL(b)*u,r:0,z:1};return P;}
 function kitDraw(){const c=document.getElementById('kbc');c.style.backgroundColor=KBGS[KBG][1];const P=kpos();
   document.getElementById('kbg').innerHTML=KBGS.map((g,i)=>`<button type="button" data-g="${i}" style="--s:${g[1]}" aria-pressed="${i===KBG}" aria-label="${g[0]} background" title="${g[0]}"></button>`).join('');
-  c.querySelectorAll('img').forEach(im=>{const q=K[im.dataset.k];if(!q||q.id!==im.dataset.id){if(im.dataset.gone)return;im.dataset.gone=1;im.style.opacity=0;im.style.left='120%';setTimeout(()=>im.remove(),450);}});
-  for(const k in P){const q=K[k],p=P[k],tr=`translateX(-50%) rotate(${p.r}deg)`;let im=c.querySelector(`img[data-k="${k}"]:not([data-gone])`);
-    if(!im){im=new Image();im.dataset.k=k;im.dataset.id=q.id;im.src=`cut/${q.img}-b.webp`;im.alt=q.name+', '+q.col;im.tabIndex=0;im.setAttribute('role','button');
-      im.style.cssText=`left:120%;top:${p.y}%;width:${p.w}%;z-index:${p.z};opacity:0;transform:${tr} rotate(14deg)`;c.appendChild(im);im.getBoundingClientRect();}
-    Object.assign(im.style,{left:p.x+'%',top:p.y+'%',width:p.w+'%',zIndex:p.z,opacity:1,transform:tr});}
+  c.querySelectorAll('.kp').forEach(el=>{const q=K[el.dataset.k];if(!q||q.id!==el.dataset.id){if(el.dataset.gone)return;el.dataset.gone=1;el.style.opacity=0;el.style.left='120%';setTimeout(()=>el.remove(),450);}});
+  for(const k in P){const q=K[k],p=P[k],tr=`translateX(-50%) rotate(${p.r}deg)`;let el=c.querySelector(`.kp[data-k="${k}"]:not([data-gone])`);
+    if(!el){el=document.createElement('div');el.className='kp';el.dataset.k=k;el.dataset.id=q.id;el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',q.name+', '+q.col);
+      el.innerHTML=`<img src="cut/${q.img}-b.webp" alt="" draggable="false"><img class="cr" src="cut/${q.img}-b.webp" alt="" draggable="false">`;
+      el.style.cssText=`left:120%;top:${p.y}%;height:${p.h}%;z-index:${p.z};opacity:0;transform:${tr} rotate(14deg)`;c.appendChild(el);el.getBoundingClientRect();}
+    const f=p.fold||1;el.classList.toggle('fold',f<1);el.style.setProperty('--f',((1-f)*100)+'%');
+    Object.assign(el.style,{left:p.x+'%',top:p.y+'%',height:p.h+'%',zIndex:p.z,opacity:1,transform:tr});}
   const G=[['Tops',q=>KC(q)==='tee'],['Hoodies',q=>KC(q)==='hood'],['Bottoms',q=>KC(q)==='bot']];
   const D=SHIRTS.filter((q,i,a)=>a.findIndex(x=>x.d===q.d)===i);
   document.getElementById('kbl').innerHTML=G.map(([g,f])=>`<h4>${g}</h4>`+D.filter(f).map(q=>{const on=K[KC(q)]&&K[KC(q)].d===q.d,sel=on?K[KC(q)]:q,v=vars(q);
@@ -472,8 +481,8 @@ document.getElementById('kbl').addEventListener('click',e=>{const b=e.target.clo
   if(K[k]&&K[k].d===d){if(Object.values(K).filter(Boolean).length>1)K[k]=null;}
   else{const cols=Object.values(K).filter(Boolean).map(x=>x.col);K[k]=vars(q0).find(x=>cols.includes(x.col))||q0;}
   kitDraw();});
-document.getElementById('kbc').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){KBG=+g.dataset.g;kitDraw();return;}const im=e.target.closest('img');if(im&&!im.dataset.gone)kgo(im.dataset.id);});
-document.getElementById('kbc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='IMG')kgo(e.target.dataset.id);});
+document.getElementById('kbc').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){KBG=+g.dataset.g;kitDraw();return;}const el=e.target.closest('.kp');if(el&&!el.dataset.gone)kgo(el.dataset.id);});
+document.getElementById('kbc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('kp'))kgo(e.target.dataset.id);});
 function open(id){const s=SHIRTS.find(q=>q.id===id);if(!s)return;cur=s;size=null;last=document.activeElement;side='b';paint();
   document.getElementById('psz').innerHTML=SIZES.map(z=>`<button aria-pressed="false" data-z="${z}">${z}</button>`).join('');
   setBuy();pv.classList.add('on');document.body.style.overflow='hidden';pv.scrollTop=0;document.getElementById('px').focus();}
