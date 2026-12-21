@@ -365,6 +365,26 @@ legend{padding:0 4px;font-weight:700}
 .kbi.on{background:#fff}.kbi.on em{background:var(--ink);color:#fff}
 @media(max-width:760px){.kbc{position:relative}.kbi{flex-basis:112px}.kbi img{width:72px;height:72px}}
 .pv .mrow b{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){
+.pv .more{display:flex;flex-direction:column;margin:28px 0 0;padding:0 12px 24px}
+.pv .more .kb{display:contents}
+.pv .more .kbc{order:3;border:1px solid var(--ink);aspect-ratio:4/5}
+.pv .more .kbo{order:4;border-top:0}
+.pv .more .kbr{order:5;border:1px solid var(--ink);border-top:0;background:#fbfbf9}
+.pv .more .mrow{order:6}
+.kbtb{top:10px;bottom:auto;right:10px;font-size:9px;padding:4px 6px}
+.kbg{left:50%;bottom:12px;translate:-50% 0}
+.kbg button{padding:9px 16px;font-size:11px}
+.kbi{flex-basis:104px;padding:12px 6px 10px}.kbi img{width:66px;height:66px}.kbi b{font-size:11px}
+.kbsi{grid-template-columns:56px 1fr;max-height:none;padding:12px}
+.kbsi img{width:56px;height:56px;grid-row:span 3}
+.kbsi .ka{grid-column:1/-1;grid-row:auto;flex-direction:row;justify-content:flex-start;align-items:center}
+.kbsi .ksz{grid-column:1/-1}
+.kbsi .ksz button{min-width:44px;min-height:40px}
+.kbsi .kvc button{width:26px;height:26px}
+.kbt{position:sticky;bottom:0;background:#fbfbf9;z-index:3;padding:12px}
+.kbtl{font-size:16px;margin-bottom:10px}
+}
 @media(max-width:760px){.pv .kbody{grid-template-columns:1fr}.pv .shot{border-right:0;border-bottom:1px solid var(--ink)}.pv .ktb .tt{font-size:10px}}
 </style>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pn">
