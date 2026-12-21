@@ -27,7 +27,7 @@ Clothing is print-on-demand by Tapstitch; Tito places the Tapstitch order by han
 
 ## Shipping on single-product Payment Links
 Done 2026-12-21. Each link has one flat rate in `shipping_options`:
-`shr_1Up4oY2QQDDE7ohbaMpBofYT` (€9.95) for ids starting `ch-`, `cp-`, `wfbh-`, `post-session` (12 links);
+`shr_1Up4oY2QQDDE7ohbaMpBofYT` (€9.95) for ids starting `ch-`, `cp-`, `cg-`, `wp-`, `wfbh-`, `post-session` (16 links; cargo `cg-*` and waffle `wp-*` pants added 2026-12-21);
 `shr_1Up4oY2QQDDE7ohb0v1WpTmq` (€5.95) for all the others — tees, rashguards (16 links).
 A new Payment Link needs the right rate set too. No free-shipping threshold here (that is only in the kit worker).
 

@@ -516,14 +516,18 @@ const SHIRTS=[
  {id:'rash-olive',d:'rash-olive',sw:'#7a8a62',name:'Rashguard 01',col:'Olive',price:60,img:'rash-olive',flip:['front','back'],tag:'Rashguard',fit:'Slim, long sleeve',print:'All-over sublimation',desc:"Long sleeve, slim fit, sits flat under the harness. Print won't crack or peel.",link:'https://buy.stripe.com/bJedR23ojbfdalUdY2bMQ0n'},
  {id:'rash-sky',d:'rash-sky',sw:'#a25650',name:'Rashguard 02',col:'Terracotta',price:60,img:'rash-sky',flip:['front','back'],tag:'Rashguard',fit:'Slim, long sleeve',print:'All-over sublimation',desc:"Long sleeve, slim fit, sits flat under the harness. Print won't crack or peel.",link:'https://buy.stripe.com/5kQ14g9MH5UTgKi4nsbMQ0o'},
  {id:'rash-team',d:'rash-team',sw:'#8fb8c4',name:'Rashguard 03',col:'Ice blue',price:60,img:'rash-team',flip:['front','back'],tag:'Rashguard',fit:'Slim, long sleeve',print:'All-over sublimation',desc:"Long sleeve, slim fit, sits flat under the harness. Print won't crack or peel.",link:'https://buy.stripe.com/00wbIU0c76YXgKi3jobMQ0p'},
+ {id:'cg-black',d:'cargo-pants',sw:'#24272b',name:'Crew Cargo Pants',col:'Washed black',price:65,img:'cg-black',flip:['front','back'],tag:'Crew',fit:'Straight leg, unisex',print:'DTF back',desc:"Washed cotton twill cargo with an elastic back waist. Six pockets, clean front, WĒRF running up the back of the calf. For the car park, the bar and the drive home.",link:'https://buy.stripe.com/eVq6oAaQL3ML3Xw6vAbMQ0t'},
+ {id:'cg-khaki',d:'cargo-pants',sw:'#b49a7c',name:'Crew Cargo Pants',col:'Khaki',price:65,img:'cg-khaki',flip:['front','back'],tag:'Crew',fit:'Straight leg, unisex',print:'DTF back',desc:"Washed cotton twill cargo with an elastic back waist. Six pockets, clean front, WĒRF running up the back of the calf. For the car park, the bar and the drive home.",link:'https://buy.stripe.com/7sY4gs6Averp0Lk5rwbMQ0u'},
+ {id:'wp-apricot',d:'waffle-pants',sw:'#ece6c4',name:'Waffle Pants',col:'Apricot',price:59,img:'wp-apricot',flip:['front','back'],tag:'Lounge',fit:'Barrel leg, unisex',print:'DTF back',desc:"Soft waffle knit, drawstring waist, wide barrel leg. WĒRF kiteboarding Amsterdam small on the back in dusty rose. Post-session, no wetsuit, feet up.",link:'https://buy.stripe.com/3cIeV6f71ab92Ts1bgbMQ0v'},
+ {id:'wp-coffee',d:'waffle-pants',sw:'#5a463e',name:'Waffle Pants',col:'Coffee',price:59,img:'wp-coffee',flip:['front','back'],tag:'Lounge',fit:'Barrel leg, unisex',print:'DTF back',desc:"Soft waffle knit, drawstring waist, wide barrel leg. WĒRF kiteboarding Amsterdam small on the back in dusty rose. Post-session, no wetsuit, feet up.",link:'https://buy.stripe.com/3cI28k2kf4QP0Lk3jobMQ0w'},
 ];
-const ORDER=['rash-olive','rash-sky','rash-team','box-white','werf-box','wfb-purple','wfb-red','qd-charcoal','qd-navy','qd-mauve','jsi-bone','jsi-charcoal','wijkifornia','post-session','wfbh-apricot','wfbh-coffee','wfbh-lilac','ch-green','ch-navy','ch-purple','ch-rose','cp-green','cp-navy','cp-purple','cp-rose'];SHIRTS.sort((x,y)=>(ORDER.indexOf(x.id)+1||99)-(ORDER.indexOf(y.id)+1||99));
+const ORDER=['rash-olive','rash-sky','rash-team','box-white','werf-box','wfb-purple','wfb-red','qd-charcoal','qd-navy','qd-mauve','jsi-bone','jsi-charcoal','wijkifornia','post-session','wfbh-apricot','wfbh-coffee','wfbh-lilac','ch-green','ch-navy','ch-purple','ch-rose','cp-green','cp-navy','cp-purple','cp-rose','cg-black','cg-khaki','wp-apricot','wp-coffee'];SHIRTS.sort((x,y)=>(ORDER.indexOf(x.id)+1||99)-(ORDER.indexOf(y.id)+1||99));
 const SIZES=['S','M','L','XL','XXL'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n==null?'Price soon':'€'+n;
 const src=(s,side)=>'img/'+s.img+'-'+side+'.webp';
 const vars=s=>SHIRTS.filter(q=>q.d===s.d);
-const SPEC={wfb:['Club tees','Post-session flex'],qd:['Club tees','Dries before the beer'],hoodie:['Cold days','Beats the North Sea wind','Oversized'],'crest-hoodie':['Cold days','Warmer than the North Sea','Cropped'],'crest-pants':['Cold days','Matches the hoodie','Barrel leg'],'wfb-hoodie':['Cold days','Car-park changing room','Oversized'],flatday:['Officēdays','Looks busy, thinks wind'],varsity:['Officēdays','Meeting-proof'],wijk:['Souvenir','California mode'],jsi:['Club tees','Send it, then think'],box:['Club tees','Goes with everything'],'rash-olive':['On water','Dries before you do'],'rash-sky':['On water','Dries before you do'],'rash-team':['On water','Dries before you do']};
+const SPEC={wfb:['Club tees','Post-session flex'],qd:['Club tees','Dries before the beer'],hoodie:['Cold days','Beats the North Sea wind','Oversized'],'crest-hoodie':['Cold days','Warmer than the North Sea','Cropped'],'crest-pants':['Cold days','Matches the hoodie','Barrel leg'],'cargo-pants':['Officēdays','Six pockets, zero wetsuits','Straight leg'],'waffle-pants':['Post-session','Feet up, kite drying','Barrel leg'],'wfb-hoodie':['Cold days','Car-park changing room','Oversized'],flatday:['Officēdays','Looks busy, thinks wind'],varsity:['Officēdays','Meeting-proof'],wijk:['Souvenir','California mode'],jsi:['Club tees','Send it, then think'],box:['Club tees','Goes with everything'],'rash-olive':['On water','Dries before you do'],'rash-sky':['On water','Dries before you do'],'rash-team':['On water','Dries before you do']};
 
 const DS=[...new Set(SHIRTS.map(q=>q.d))];
 const tblock=s=>{const [u,f,fit='Unisex']=SPEC[s.d]||['Off water','Modest breathability'];const no='RW-'+String(DS.indexOf(s.d)+1).padStart(2,'0');
@@ -545,7 +549,7 @@ function setBuy(){const b=document.getElementById('pb');
 function paint(){const s=cur;showSide();window.__wfShirt=s;dispatchEvent(new CustomEvent('wfshirt',{detail:s}));
   const f=s.name.toLowerCase().replace(/ /g,'_')+'.png';const ds=[...new Set(SHIRTS.map(q=>q.d))];document.getElementById('ptt').textContent='RW-'+String(ds.indexOf(s.d)+1).padStart(2,'0')+' // '+s.name;document.getElementById('ptk').textContent=f;document.getElementById('pc').textContent=s.col;
   const d=new Date();document.getElementById('pclk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-  document.getElementById('ptag').textContent=({hoodie:'Oversized chunky-zip hoodie','wfb-hoodie':'Oversized fleece hoodie','crest-hoodie':'Cropped boxy hoodie','crest-pants':'Barrel leg fleece sweatpants',flatday:'Cropped button-up shirt',varsity:'Fleece varsity jacket',wfb:'Boxy washed tee',qd:'Boxy quick-dry tee',wijk:'Oversized washed tee',box:'Oversized tee',jsi:'Boxy tee'})[s.d]||'Long sleeve rashguard';
+  document.getElementById('ptag').textContent=({hoodie:'Oversized chunky-zip hoodie','wfb-hoodie':'Oversized fleece hoodie','crest-hoodie':'Cropped boxy hoodie','crest-pants':'Barrel leg fleece sweatpants','cargo-pants':'Washed cotton cargo pants','waffle-pants':'Waffle knit lounge pants',flatday:'Cropped button-up shirt',varsity:'Fleece varsity jacket',wfb:'Boxy washed tee',qd:'Boxy quick-dry tee',wijk:'Oversized washed tee',box:'Oversized tee',jsi:'Boxy tee'})[s.d]||'Long sleeve rashguard';
   document.getElementById('pn').textContent=s.name;document.getElementById('pd').textContent=s.desc||'';document.getElementById('pp').textContent=eur(s.price);document.getElementById('pfit').textContent=s.fit;document.getElementById('ppr').textContent=s.print;
   {const m=s.set&&SHIRTS.find(q=>q.set===s.set&&q.d!==s.d&&q.col===s.col);document.getElementById('pset').innerHTML=m?`<span class="pk">Complete the kit</span><button data-id="${m.id}"><img src="cut/${m.img}-b.webp" alt=""><span><b>${esc(m.name)}</b><i>${esc(m.col)} · ${eur(m.price)}</i></span><em>View →</em></button>`:'';}
   const v=vars(s);document.getElementById('pcol').innerHTML=v.length>1?v.map(q=>`<button data-id="${q.id}" style="--s:${q.sw}" aria-pressed="${q===s}" aria-label="${esc(q.col)}" title="${esc(q.col)}"></button>`).join(''):'';
@@ -553,7 +557,7 @@ function paint(){const s=cur;showSide();window.__wfShirt=s;dispatchEvent(new Cus
 document.getElementById('pset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s)return;cur=s;size=null;side='b';paint();document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed','false'));setBuy();pv.scrollTo({top:0,behavior:'smooth'});});
 document.getElementById('pmore').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s)return;cur=s;size=null;side='b';paint();document.querySelectorAll('#psz button').forEach(x=>x.setAttribute('aria-pressed','false'));setBuy();pv.scrollTo({top:0,behavior:'smooth'});});
 document.getElementById('pcol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=SHIRTS.find(q=>q.id===b.dataset.id);if(!s||s===cur)return;cur=s;paint();setBuy();});
-const KC=q=>/hoodie/.test(q.d)?'hood':q.d==='crest-pants'?'bot':'tee';
+const KC=q=>/hoodie/.test(q.d)?'hood':/pants/.test(q.d)?'bot':'tee';
 let K={tee:null,hood:null,bot:null},KV='front',KS={};
 // Cloudflare Worker that creates one Stripe checkout for the whole kit; empty = button shows Coming soon
 const KIT_API='https://werf-kit-checkout.werfboarding.workers.dev';
@@ -563,7 +567,7 @@ function kitInit(s){K={tee:null,hood:null,bot:null};KV='front';K[KC(s)]=s;
   if(m)K[KC(m)]=m;else if(KC(s)!=='bot')K.bot=SHIRTS.find(q=>q.id==='cp-navy')||null;else K.tee=SHIRTS.find(q=>q.d==='box')||null;}
 function kit(s){if(!Object.values(K).some(q=>q&&q.id===s.id))kitInit(s);kitDraw();}
 // real-life image height in cm (cut images are cropped tight), so every piece sits at the same scale
-const KL=q=>q.d==='crest-pants'?102:q.d==='crest-hoodie'?84:/hoodie/.test(q.d)?90:/rash/.test(q.d)?78:72;
+const KL=q=>q.d==='cargo-pants'?104:q.d==='waffle-pants'?100:q.d==='crest-pants'?102:q.d==='crest-hoodie'?84:/hoodie/.test(q.d)?90:/rash/.test(q.d)?78:72;
 function kpos(L=K){const P={},t=L.tee,h=L.hood,b=L.bot,top=h||t,OV=8;
   const T=(top?KL(top):0)+(b?KL(b):0)-(top&&b?OV:0),u=88/184,y0=(100-T*u)/2; // fixed scale: u = % of canvas height per cm, same for every look
   if(top){const ty=y0;P[h?'hood':'tee']={x:50,y:ty,h:KL(top)*u,r:0,z:3};
@@ -578,7 +582,7 @@ function kdraw(c,L,V){const P=kpos(L);
     el.classList.toggle('under',!!p.under);
     const im=el.querySelector('img'),fs=KF(q,V);if(im.getAttribute('src')!==fs)im.src=fs;
     Object.assign(el.style,{left:p.x+'%',top:p.y+'%',height:p.h+'%',zIndex:p.z,opacity:1,transform:tr});}}
-const CAT=q=>/rash/.test(q.d)?'rash':q.d==='crest-pants'?'bot':/hoodie/.test(q.d)?'top':'tee',CATS=[['tee','Tees'],['top','Tops'],['bot','Bottoms'],['rash','Rashguards']];
+const CAT=q=>/rash/.test(q.d)?'rash':/pants/.test(q.d)?'bot':/hoodie/.test(q.d)?'top':'tee',CATS=[['tee','Tees'],['top','Tops'],['bot','Bottoms'],['rash','Rashguards']];
 let KT='tee',KP={},KA=null; // open tab, colour picked per design in the strip, last colour swipe (for the animation)
 function kitDraw(){kdraw(document.getElementById('kbc'),K,KV);
   document.getElementById('kbg').innerHTML=['front','back'].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===KV}">${v}</button>`).join('');
